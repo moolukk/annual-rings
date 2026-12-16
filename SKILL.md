@@ -15,15 +15,15 @@ Generate a refined, zero-upload, single-file HTML archival journal that turns a 
 6. **Scrubbable 24-Hour Circadian Elevation** — interactive vertical hairline readout + toggle between all turns and living natural-language turns + latest/earliest typed moments.
 7. **Seasonal Drift, Brief Obsessions + `FIG. 02`** — selectable quarterly cards with ambient Monet light shift.
 8. **Frontier Models, Tool Roster & Benchmark Shockwaves (刷榜瘫坐时刻)** — dual-tab studio contrasting the year's public benchmark saturation leaps + local wow moments against the user's real chronological model-hopping timeline, vendor-filterable agent table, and local digital archaeology.
-9. **3D Collector's Card, Multi-Format Export & Opt-In Leaderboard Receipt** — 4 card decks (`年度年轮` / `Vibe 人格` / `少说的话` / `换过的 AI`), 3 print editions, 2 ratios, native HD PNG export, X share intent, privacy-stripped public HTML export, and a zero-privacy JSON/Markdown receipt for community GitHub README leaderboards.
+9. **3D Collector's Card, Multi-Format Export & Opt-In Community Leaderboard** — 4 card decks (`年度年轮` / `Vibe 人格` / `少说的话` / `换过的 AI`), 3 print editions, 2 ratios, native HD PNG export, X share intent, privacy-stripped public HTML export, and a link to preview selected statistics on the separate community leaderboard.
 
 A subtle **cursor-reactive architectural ASCII field** rests quietly as sparse drafting dots and awakens softly along the user's pointer hover wake and concentric click ripples (with zero idle CPU usage), paired with drafting hairline tabs throughout.
 
 ## Core Principles
 
-1. **100% Local & Read-Only**: Never upload conversation logs to any external service. Only read local history files via `scripts/harvest.py`. Never load raw full session logs directly into model context.
+1. **100% Local & Read-Only**: Never upload conversation logs to any external service. Never open a leaderboard preview or submit statistics automatically. Only the reader can opt in from the private report and confirm publication on the leaderboard. Only read local history files via `scripts/harvest.py`. Never load raw full session logs directly into model context.
 2. **Honest Metrics Only**: Never fabricate or extrapolate metrics where logs were pruned (for example, rolling-window session files). Clearly distinguish full-year append-only history metrics from partial-window tool/token observations.
-3. **Privacy by Default on Share Artifacts**: Private quotes, raw prompts, and local file paths must never leak into `share_card_verdict`, PNG cards, leaderboard receipts, or exported public HTML.
+3. **Privacy by Default on Share Artifacts**: Private quotes, raw prompts, and local file paths must never leak into `share_card_verdict`, PNG cards, leaderboard previews, or exported public HTML.
 4. **Strict Brand Neutrality**: Keep the journal completely neutral and personal. Never reference third-party note/workspace brand names in prompts, copy, or assets.
 
 ## Execution Workflow (3 Phases)

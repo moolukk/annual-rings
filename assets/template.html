@@ -1830,7 +1830,7 @@
   .fp-state { font-size: 9px; color: var(--ink-3); }
 
   /* =========================================================
-     SLIDE 09: 3D COLLECTOR'S SHARE CARD & LEADERBOARD RECEIPT
+     SLIDE 09: 3D COLLECTOR'S SHARE CARD & COMMUNITY LEADERBOARD
      ========================================================= */
   .share-studio {
     display: grid;
@@ -2593,7 +2593,7 @@
         </section>
 
         <!-- =================================================
-             SLIDE 09: 3D COLLECTOR'S CARD & LEADERBOARD RECEIPT
+             SLIDE 09: 3D COLLECTOR'S CARD & COMMUNITY LEADERBOARD
              ================================================= -->
         <section class="slide" data-title="卡片与榜单">
           <div class="kicker stagger d1">
@@ -2665,7 +2665,7 @@
                 <button class="btn-primary" id="btn-export-png" type="button">保存高清 PNG</button>
                 <button class="btn-secondary" id="btn-share-x" type="button">发 X ↗</button>
                 <button class="btn-secondary" id="btn-copy-text" type="button">复制摘要</button>
-                <button class="btn-secondary" id="btn-copy-lb" type="button" title="复制仅含汇总刻度与 Vibe 人格的脱敏 JSON/Markdown 凭据，用于提交开源仓库 README 排行榜">复制榜单凭据</button>
+                <button class="btn-secondary" id="btn-leaderboard" type="button" title="在独立榜页核对汇总数据，登录并确认后才会公开">参与社区榜</button>
                 <button class="btn-secondary" id="btn-export-public" type="button" title="导出已彻底抹除私人原句的干净 HTML，可直接部署到个人网站或 GitHub Pages">导出公开网页</button>
               </div>
               <div class="share-status" id="share-status"></div>
@@ -3932,35 +3932,29 @@
       ].join("\n");
     }
 
-    function buildLeaderboardReceipt() {
-      const topAgent = (D.agents && D.agents[0]) ? D.agents[0].name : "--";
-      const receipt = {
-        schema: "annual-rings-leaderboard-v1",
-        year: YEAR,
-        handle: "@your-github-handle",
-        vibe_mbti: `${mbti.code} · ${mbti.title}`,
-        tokens_yi: tokensYi,
-        est_api_usd: estUsd,
-        active_days: ov.active_days,
-        longest_streak: ov.longest_streak_days,
-        exchanges: ov.total_messages,
-        leverage: `${autoLvl} (${ov.action_leverage_ratio || "--"}x)`,
-        models_used: ov.models_used_count || 0,
-        primary_agent: topAgent,
-        span: `${D.meta.first_record_date}..${D.meta.last_record_date}`,
-        public_url: "",
+    // Pass only explicit metrics to the preview in a fragment, never in a query
+    // string. The board removes it on arrival and requires a separate confirmation.
+    function leaderboardUrl() {
+      const url = "https://annual-rings-board.mocan.chatgpt.site/";
+      if (PAYLOAD.public_mode) return url;
+      const agents = ["Claude Code", "Codex", "Antigravity", "Cursor", "Gemini CLI",
+        "Cline", "Roo Code", "GitHub Copilot", "WorkBuddy", "Continue", "OpenCode", "Windsurf", "Trae", "Kiro", "VSCodium"];
+      const agent = D.agents?.[0]?.name;
+      const code = ov.vibe_mbti?.code;
+      if (typeof code !== "string" || !/^[EI][NS][FT][PJ]$/.test(code)) return url;
+      const summary = {
+        schema: "annual-rings-leaderboard-v2",
+        year: Number(YEAR),
+        agent: agents.includes(agent) ? agent : "其他",
+        mbti: code,
+        tokens: Number(ov.observed_tokens || 0),
+        usd: Number(estUsd),
+        days: Number(ov.active_days),
+        streak: Number(ov.longest_streak_days),
+        models: Number(ov.models_used_count || 0),
+        leverage: Number.isFinite(ov.action_leverage_ratio) ? ov.action_leverage_ratio : null,
       };
-      const mdRow = `| @your-github-handle | **${mbti.code}** ${mbti.title} | ${tokensYi} 亿 (≈$${fmtNum(estUsd)}) | ${ov.active_days}d / ${ov.longest_streak_days}d | ${autoLvl} · ${ov.action_leverage_ratio || "--"}× | ${topAgent} (${ov.models_used_count || 0} models) |`;
-      return [
-        "### Annual Rings 排行榜上榜凭据（仅含汇总刻度，零隐私原句）",
-        "",
-        "```json",
-        JSON.stringify(receipt, null, 2),
-        "```",
-        "",
-        "Markdown 表格行预览：",
-        mdRow,
-      ].join("\n");
+      return url + "#share=" + encodeURIComponent(JSON.stringify(summary));
     }
 
     function wrapCjkLines(text, maxChars) {
@@ -4239,15 +4233,16 @@
       }
     });
 
-    document.getElementById("btn-copy-lb").addEventListener("click", async () => {
-      const txt = buildLeaderboardReceipt();
-      try {
-        await navigator.clipboard.writeText(txt);
-        document.getElementById("share-status").textContent = "已复制脱敏排行榜凭据（JSON + Markdown 行，零私人原句），可直接提交至开源仓库 Issue / PR 上榜。";
-        playTone(1680, 0.018, 0.018);
-      } catch (_) {
-        document.getElementById("share-status").textContent = "请允许剪贴板权限后重试。";
-      }
+    const boardButton = document.getElementById("btn-leaderboard");
+    if (PAYLOAD.public_mode) {
+      boardButton.textContent = "查看社区榜";
+      boardButton.title = "打开独立榜页";
+    }
+    boardButton.addEventListener("click", () => {
+      window.open(leaderboardUrl(), "_blank", "noopener,noreferrer");
+      document.getElementById("share-status").textContent = PAYLOAD.public_mode
+        ? "如未打开榜页，请允许弹出窗口。"
+        : "请在新页面核对汇总，确认后才会上榜。如未打开，请允许弹出窗口。";
     });
 
     function buildSanitizedPublicPayload(srcPayload) {

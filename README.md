@@ -5,20 +5,14 @@
 <h1 align="center">年轮 · Annual Rings</h1>
 
 <p align="center">
-  100% 本地、零上传的跨端 AI 对话年度档案 Skill（Claude Code · Codex · Cursor · Antigravity 等）
+  在本地生成跨端 AI 对话年报的 Skill（Claude Code · Codex · Cursor · Antigravity 等）
 </p>
 
 ---
 
-## 🏆 2026 社区年轮排行榜
+**[查看社区年轮榜](https://annual-rings-board.mocan.chatgpt.site/)**
 
-> 默认 100% 本地零上传；如需上榜，在年报末页点击「**复制榜单凭据**」（仅含汇总刻度与 Vibe MBTI，零私人原句）提 Issue / PR 即可。
-
-<!-- LEADERBOARD:START -->
-| # | 开发者 | Vibe MBTI | 观测算力 / API 估值 | 活跃 / 连击 | 协同杠杆 | 主力端 & 模型 | 年报 |
-| :-: | :--- | :--- | :--- | :--- | :--- | :--- | :-: |
-| 1 | `@moolukk` | **INTJ** 架构总控师 | 466 亿 (≈$19,787) | 226d / 38d | L5 · 19.6× | Codex (20 models) | — |
-<!-- LEADERBOARD:END -->
+年报默认只在本地生成。想参与排名，在年报末页点击「参与社区榜」，核对汇总数据，登录后确认公开。每年一条，随时可更新或撤下。
 
 ---
 
@@ -52,7 +46,7 @@ ln -s ~/.agents/skills/annual-rings ~/.codex/skills/annual-rings
 ```text
 annual-rings/
 ├── SKILL.md                  # Agent 执行规范与叙事口径
-├── README.md                 # 说明与社区排行榜
+├── README.md                 # 使用说明与社区榜入口
 ├── scripts/
 │   ├── harvest.py            # 本地只读日志采集器
 │   └── render.py             # 单文件 HTML 装配器（支持 --public 彻底脱敏）
