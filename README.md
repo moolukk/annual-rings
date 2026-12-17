@@ -5,14 +5,31 @@
 <h1 align="center">年轮 · Annual Rings</h1>
 
 <p align="center">
-  在本地生成跨端 AI 对话年报的 Skill（Claude Code · Codex · Cursor · Antigravity 等）
+  100% 本地、零上传的跨端 AI 对话年度档案 Skill（Claude Code · Codex · Cursor · Antigravity 等）
+</p>
+
+<p align="center">
+  <a href="https://moolukk.github.io/annual-rings/"><strong>🏆 打开 2026 交互式排行榜 &amp; 1v1 PK</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://moolukk.github.io/annual-rings/demo/moolukk-2026.html">查看 2026 脱敏年报 Demo</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml">提交上榜 ↗</a>
 </p>
 
 ---
 
-**[查看社区年轮榜](https://annual-rings-board.mocan.chatgpt.site/)**
+## 🏆 2026 社区年轮排行榜
 
-年报默认只在本地生成。想参与排名，在年报末页点击「参与社区榜」，核对汇总数据，登录后确认公开。每年一条，随时可更新或撤下。
+> **完整交互版（四环排名勋章 · 52 周脉冲条 · 7 维工线分榜 · 1v1 好友 PK & 海报导出）**：
+> **[https://moolukk.github.io/annual-rings/](https://moolukk.github.io/annual-rings/)**
+>
+> 默认 100% 本地零上传。在年报末页点击「**查看排行榜 & PK ↗**」仅通过本地浏览器 `#hash` 实时预演你的排名，零数据发往服务器；如需公开收录进全站榜单，点击「**提交上榜**」或粘贴「**复制榜单凭据**」提 Issue，维护者打上 `approved` 标签后由 GitHub Action 自动合入。
+
+<!-- LEADERBOARD:START -->
+| # | 开发者 | Vibe MBTI | 观测算力 / API 估值 | 活跃 / 连击 | 协同杠杆 | 主力端 & 模型 | 年报 |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- | :-: |
+| 1 | `@moolukk` | **INTJ** 架构总控师 | 466.0 亿 (≈$19,787) | 226d / 38d | L5 · 19.6× | Codex (20 models) | [查看](https://moolukk.github.io/annual-rings/demo/moolukk-2026.html) |
+<!-- LEADERBOARD:END -->
 
 ---
 
@@ -45,16 +62,24 @@ ln -s ~/.agents/skills/annual-rings ~/.codex/skills/annual-rings
 
 ```text
 annual-rings/
-├── SKILL.md                  # Agent 执行规范与叙事口径
-├── README.md                 # 使用说明与社区榜入口
+├── SKILL.md                          # Agent 执行规范与叙事口径
+├── README.md                         # 说明与社区 Top-10 榜单快照
+├── docs/                             # GitHub Pages 交互式社区排行榜（零后端）
+│   ├── index.html                    # 四环勋章 · 7 维分榜 · 1v1 PK · 海报导出
+│   ├── data/2026.json                # 社区排行榜数据源
+│   └── demo/moolukk-2026.html        # 彻底脱敏后的 2026 公开年报示例
 ├── scripts/
-│   ├── harvest.py            # 本地只读日志采集器
-│   └── render.py             # 单文件 HTML 装配器（支持 --public 彻底脱敏）
+│   ├── harvest.py                    # 本地只读日志采集器
+│   ├── render.py                     # 单文件 HTML 装配器（支持 --public 彻底脱敏）
+│   └── update_leaderboard.py         # GitHub Issue 凭据校验 + JSON/README 自动更新
+├── .github/
+│   ├── ISSUE_TEMPLATE/leaderboard.yml
+│   └── workflows/                    # Pages 自动部署 + approved 自动上榜工作流
 └── assets/
-    ├── template.html         # 9 页响应式模板 + 交互 ASCII 场 + PNG/公开页导出
-    ├── cover.png             # 开源封面（2560×1280）
-    ├── cover-backdrop.jpg    # 纯净无字底图
-    ├── icon.svg              # 莫奈晨光细棉纸纯矢量主图标
-    ├── icon.png              # 512×512 透明圆角 PNG 主图标
-    └── mark.svg              # 极简单色标识
+    ├── template.html                 # 9 页响应式模板 + 交互 ASCII 场 + PNG/公开页导出
+    ├── cover.png                     # 开源封面（2560×1280）
+    ├── cover-backdrop.jpg            # 纯净无字底图
+    ├── icon.svg                      # 莫奈晨光细棉纸纯矢量主图标
+    ├── icon.png                      # 512×512 透明圆角 PNG 主图标
+    └── mark.svg                      # 极简单色标识
 ```

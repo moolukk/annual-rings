@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>年轮 · Annual Rings 2026 排行榜</title>
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+<style>
+  :root {
+    --paper: #FAF8F3;
+    --paper-dim: #F2EDE3;
+    --paper-card: #FFFDF9;
+    --ink: #1C1C19;
+    --ink-2: #54534B;
+    --ink-3: #87847A;
+    --rule: rgba(28, 28, 25, 0.12);
+    --rule-strong: rgba(28, 28, 25, 0.26);
+    --rule-faint: rgba(28, 28, 25, 0.05);
+    --blue: #3A678C;
+    --blue-soft: #C9DFEE;
+    --ochre: #C08526;
+    --ochre-soft: #F3E8C1;
+    --sage: #518A66;
+    --coral: #C16550;
+    --lavender: #7968A3;
+    --shadow-card: 0 1px 3px rgba(28, 28, 25, 0.04), 0 10px 26px rgba(28, 28, 25, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-lift: 0 6px 18px rgba(28, 28, 25, 0.08), inset 0 1px 0 #fff;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Monet Morning Light + Cotton Paper Backdrop */
+  .monet-wash {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 64% 48% at 10% 10%, rgba(196, 222, 240, 0.44), rgba(196, 222, 240, 0) 68%),
+      radial-gradient(ellipse 58% 48% at 90% 14%, rgba(244, 231, 185, 0.48), rgba(244, 231, 185, 0) 66%),
+      radial-gradient(ellipse 52% 44% at 80% 84%, rgba(201, 223, 238, 0.28), rgba(201, 223, 238, 0) 68%);
+  }
+  .drafting-grid {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--rule-faint) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule-faint) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.55;
+  }
+  .paper-grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    opacity: 0.05; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 52px;
+    background: rgba(250, 248, 243, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(14px, 4vw, 44px);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand img { width: 26px; height: 26px; border-radius: 6px; }
+  .brand-name { font-family: var(--serif); font-size: 17px; font-weight: 500; letter-spacing: 0.02em; }
+  .brand-year { font-family: var(--mono); font-size: 11px; color: var(--blue); padding-left: 8px; border-left: 1px solid var(--rule); letter-spacing: 0.06em; }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    appearance: none; border-radius: 7px; cursor: pointer;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em;
+    padding: 6px 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 180ms var(--ease), box-shadow 180ms ease, background 160ms ease, border-color 160ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(0.985); }
+  .btn-ghost { background: var(--paper-card); color: var(--ink); border: 1px solid var(--rule-strong); box-shadow: 0 1px 2px rgba(28,28,25,0.05); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-dark { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); box-shadow: 0 2px 8px rgba(28,28,25,0.16); }
+  .btn-dark:hover { opacity: 0.9; }
+  .btn-ochre { background: var(--ochre); color: #FFFDF9; border: 1px solid var(--ochre); box-shadow: 0 2px 8px rgba(192,133,38,0.22); }
+  .btn-ochre:hover { opacity: 0.92; }
+
+  /* Main Layout */
+  .container {
+    position: relative; z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px clamp(14px, 3.2vw, 32px) 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .container > * { min-width: 0; }
+
+  .card {
+    background: rgba(255, 253, 249, 0.88);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Personal Rank Hero Panel */
+  .me-panel {
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    background: linear-gradient(145deg, rgba(201, 223, 238, 0.16) 0%, rgba(255, 253, 249, 0.94) 50%, rgba(243, 232, 193, 0.22) 100%);
+  }
+
+  .me-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .me-identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--rule-strong); background: var(--paper-dim);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--blue);
+    flex-shrink: 0; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .me-handle { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .mbti-tag {
+    font-family: var(--mono); font-size: 10.5px; color: var(--blue);
+    border: 1px solid rgba(58, 103, 140, 0.28);
+    background: rgba(201, 223, 238, 0.28);
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .status-pill {
+    font-family: var(--mono); font-size: 10px; color: var(--ochre);
+    border: 1px solid rgba(192, 133, 38, 0.34);
+    background: rgba(243, 232, 193, 0.38);
+    padding: 2px 8px; border-radius: 999px;
+  }
+
+  /* 4 Archival Ring Medallions (Bonjour-inspired, refined in Annual Rings aesthetic) */
+  .medallions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .medallion {
+    background: rgba(255, 253, 249, 0.85);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 200ms var(--ease), border-color 180ms ease, box-shadow 200ms ease;
+  }
+  .medallion:hover { transform: translateY(-2px); border-color: var(--rule-strong); box-shadow: var(--shadow-lift); }
+  .medallion.active { border-color: var(--ochre); box-shadow: 0 5px 16px rgba(192, 133, 38, 0.14); }
+  .med-ring-wrap { position: relative; width: 92px; height: 92px; margin: 0 auto 6px; }
+  .med-ring-wrap svg { width: 100%; height: 100%; display: block; }
+  .med-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .med-big { font-family: var(--serif); font-size: 22px; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .med-pct { font-family: var(--mono); font-size: 9.5px; color: var(--ochre); font-weight: 600; margin-top: 2px; }
+  .med-title { font-family: var(--mono); font-size: 10px; color: var(--ink-2); letter-spacing: 0.03em; }
+  .med-sub { font-family: var(--mono); font-size: 9px; color: var(--ink-3); margin-top: 1px; }
+
+  /* 52-Week Mini Activity Strip */
+  .mini-heat-box {
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    background: rgba(255, 253, 249, 0.86);
+    padding: 12px 15px;
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .mh-title { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .mh-meta { font-family: var(--mono); font-size: 10px; color: var(--ink-3); line-height: 1.55; }
+  .mh-bars { display: grid; grid-template-columns: repeat(53, 1fr); gap: 2px; align-items: end; height: 48px; }
+  .mh-col { border-radius: 2px; min-height: 4px; transition: opacity 150ms ease, transform 150ms ease; }
+  .mh-col:hover { transform: scaleY(1.12); opacity: 1 !important; }
+  .mh-months { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; color: var(--ink-3); margin-top: 4px; }
+
+  /* Percentile CTA Strip */
+  .cta-strip {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--rule);
+  }
+  .cta-headline { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+  .cta-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  /* Engineering Hairline Board Tabs */
+  .board-card { padding: 16px 20px 10px; }
+  .tab-rail {
+    display: flex; align-items: center; gap: 0;
+    border-bottom: 1px solid var(--rule-strong);
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    position: relative; appearance: none; border: 0; background: transparent;
+    padding: 7px 13px 9px; font-family: var(--mono); font-size: 11px;
+    color: var(--ink-3); cursor: pointer; white-space: nowrap;
+    transition: color 160ms ease, background 160ms ease;
+  }
+  .tab-btn + .tab-btn::before {
+    content: ""; position: absolute; left: 0; top: 26%; bottom: 28%; width: 1px; background: var(--rule);
+  }
+  .tab-btn::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--ochre); transform: scaleX(0); transition: transform 240ms var(--ease);
+  }
+  .tab-btn:hover { color: var(--ink); background: rgba(28,28,25,0.025); }
+  .tab-btn.active { color: var(--ink); font-weight: 600; }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-idx { font-size: 9px; opacity: 0.65; margin-right: 5px; }
+  .tab-btn.active .tab-idx { color: var(--ochre); opacity: 1; }
+
+  /* Leaderboard Table List */
+  .lb-col-head {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) 145px 62px;
+    gap: 10px; padding: 4px 10px 8px;
+    font-family: var(--mono); font-size: 10px; color: var(--ink-3); letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lb-col-head span:nth-child(3) { text-align: right; }
+  .lb-col-head span:nth-child(4) { text-align: center; }
+
+  .lb-list { display: flex; flex-direction: column; }
+  .lb-row {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) 145px 62px;
+    gap: 10px; align-items: center;
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 150ms ease;
+  }
+  .lb-row:last-child { border-bottom: 0; }
+  .lb-row:hover { background: rgba(201, 223, 238, 0.14); }
+  .lb-row.is-me { background: rgba(243, 232, 193, 0.26); }
+
+  .rank-num { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink-3); }
+  .rank-num.top1 { color: var(--ochre); font-size: 15px; }
+  .rank-num.top2 { color: var(--blue); font-size: 14px; }
+  .rank-num.top3 { color: var(--sage); font-size: 14px; }
+
+  .builder-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .builder-meta { min-width: 0; }
+  .builder-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .builder-name { font-weight: 600; font-size: 13.5px; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .builder-name:hover { color: var(--blue); }
+  .builder-sub { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .score-cell { text-align: right; font-variant-numeric: tabular-nums; }
+  .score-val { font-family: var(--mono); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+  .lb-row.top-accent .score-val { color: var(--blue); }
+  .score-unit { font-size: 11px; color: var(--ink-3); margin-left: 3px; font-weight: 400; }
+  .score-sub { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+
+  .pk-btn {
+    appearance: none; border: 1px solid var(--rule-strong); background: var(--paper-card);
+    border-radius: 999px; padding: 4px 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+    color: var(--ink-2); cursor: pointer; justify-self: center;
+    transition: all 160ms var(--ease);
+  }
+  .pk-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: scale(1.04); }
+
+  .ghost-slot {
+    margin: 10px 0 6px; padding: 12px 14px;
+    border: 1px dashed var(--rule-strong); border-radius: 9px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: rgba(242, 237, 227, 0.36);
+    font-size: 12.5px; color: var(--ink-2);
+  }
+
+  .sticky-me {
+    position: sticky; bottom: 10px; z-index: 15;
+    margin-top: 12px; padding: 10px 14px;
+    border: 1px solid var(--ochre); border-radius: 10px;
+    background: #FCF9F0;
+    box-shadow: 0 10px 28px rgba(28, 28, 25, 0.14);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* Right Column: Community Notes Feed */
+  .side-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .feed-card { padding: 18px 18px 14px; }
+  .side-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 14px;
+  }
+  .side-title { font-family: var(--serif); font-size: 17px; font-weight: 500; margin: 0; }
+  .side-link { font-family: var(--mono); font-size: 10.5px; color: var(--blue); text-decoration: none; }
+  .side-link:hover { text-decoration: underline; }
+
+  .note-item { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .note-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .note-author { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .note-body { font-size: 13px; color: var(--ink-2); line-height: 1.7; margin: 0 0 10px; }
+  .note-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .mini-chip {
+    font-family: var(--mono); font-size: 10px; color: var(--ink-2);
+    background: var(--paper-dim); border: 1px solid var(--rule);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .note-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .install-card { padding: 16px 18px; }
+  .code-box {
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink);
+    background: var(--paper-dim); border: 1px solid var(--rule); border-radius: 7px;
+    padding: 9px 11px; overflow-x: auto; white-space: nowrap; margin: 10px 0;
+    max-width: 100%;
+  }
+  .steps-mini { margin: 8px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+
+  /* Modal Backdrop & Dialog (1v1 PK + Import Receipt) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(28, 28, 25, 0.42);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    background: var(--paper-card); border: 1px solid var(--rule-strong);
+    border-radius: 14px; box-shadow: 0 24px 64px rgba(28, 28, 25, 0.24);
+    padding: 20px 22px;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 16px;
+  }
+  .modal-title { font-family: var(--serif); font-size: 20px; margin: 0; }
+  .close-btn {
+    appearance: none; border: 1px solid var(--rule); background: transparent;
+    border-radius: 6px; width: 28px; height: 28px; cursor: pointer;
+    font-family: var(--mono); color: var(--ink-2);
+  }
+  .close-btn:hover { background: var(--paper-dim); color: var(--ink); }
+
+  /* 1v1 PK Arena */
+  .pk-versus {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+    padding: 14px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(201,223,238,0.22), rgba(255,253,249,0.9), rgba(243,232,193,0.26));
+    border: 1px solid var(--rule); margin-bottom: 14px;
+  }
+  .pk-player { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .pk-score-badge {
+    font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--ink);
+    padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper-card);
+  }
+  .pk-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .pk-row-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; margin-bottom: 4px; }
+  .pk-row-head .win { color: var(--ochre); font-weight: 700; }
+  .pk-dual-track { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 7px; }
+  .pk-half { background: rgba(28,28,25,0.08); border-radius: 99px; overflow: hidden; display: flex; }
+  .pk-half.left { justify-content: flex-end; }
+  .pk-fill { height: 100%; border-radius: 99px; transition: width 460ms var(--ease); }
+  .pk-verdict {
+    font-size: 12.5px; color: var(--ink-2); background: var(--paper-dim);
+    border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; line-height: 1.55;
+  }
+  textarea.receipt-input {
+    width: 100%; min-height: 150px; border-radius: 8px; border: 1px solid var(--rule-strong);
+    background: var(--paper); padding: 10px 12px; font-family: var(--mono); font-size: 11px;
+    color: var(--ink); resize: vertical; margin-bottom: 10px;
+  }
+
+  @media (max-width: 920px) {
+    .container { grid-template-columns: minmax(0, 1fr); }
+    .medallions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mini-heat-box { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .topbar { padding: 0 12px; gap: 8px; }
+    .brand { gap: 7px; min-width: 0; }
+    .brand-name { font-size: 15px; white-space: nowrap; }
+    .brand-year, .hide-xs { display: none; }
+    .top-actions { gap: 6px; }
+    .top-actions .btn { padding: 5px 9px; font-size: 10px; }
+    .container { padding: 14px 12px 48px; gap: 14px; }
+    .medallions-grid { gap: 8px; }
+    .medallion { padding: 10px 6px; }
+    .med-ring-wrap { width: 76px; height: 76px; }
+    .med-big { font-size: 18px; }
+    .lb-col-head, .lb-row { grid-template-columns: 30px minmax(0, 1fr) 82px 42px; gap: 6px; padding-left: 4px; padding-right: 4px; }
+    .score-val { font-size: 13px; }
+    .score-sub { font-size: 9px; }
+    .pk-btn { padding: 3px 7px; font-size: 10px; }
+    .me-panel, .board-card, .feed-card, .install-card { padding: 14px; }
+    .sticky-me { padding: 9px 10px; font-size: 12px; }
+    .pk-versus { padding: 10px; gap: 8px; }
+    .pk-score-badge { font-size: 20px; padding: 3px 9px; }
+  }
+</style>
+</head>
+<body>
+  <div class="monet-wash" aria-hidden="true"></div>
+  <div class="drafting-grid" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="./assets/icon.svg" alt="Annual Rings" />
+      <span class="brand-name">年轮 · 排行榜</span>
+      <span class="brand-year">ANNUAL RINGS 2026</span>
+    </a>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btn-open-import" type="button">导入凭据查排名</button>
+      <a class="btn btn-ochre" id="btn-top-submit" href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">提交上榜 ↗</a>
+      <a class="btn btn-ghost hide-xs" href="https://github.com/moolukk/annual-rings" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Main Column: Personal Rank Dashboard + Multi-Board Rankings -->
+    <div>
+      <section class="card me-panel" id="me-panel">
+        <div class="me-head">
+          <div class="me-identity">
+            <span class="avatar" id="me-avatar">M</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="me-handle" id="me-handle">@moolukk</span>
+                <span class="mbti-tag" id="me-mbti">INTJ · 架构总控师</span>
+                <span class="status-pill" id="me-status">已收录上榜</span>
+              </div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:2px;" id="me-span">2026-04-09 → 2026-12-16 · 主力 Codex</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost" id="me-public-link" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">查看完整年报 ↗</a>
+        </div>
+
+        <!-- 4 Archival Ring Medallions -->
+        <div class="medallions-grid" id="medallions-grid"></div>
+
+        <!-- 52-Week Mini Activity Strip -->
+        <div class="mini-heat-box">
+          <div>
+            <div class="mh-title">2026 跨端活跃脉络</div>
+            <div class="mh-meta" id="mh-meta">活跃 226 天 · 最长连击 38 天<br/>单日峰值 08.24 · 210 轮</div>
+          </div>
+          <div>
+            <div class="mh-bars" id="mh-bars"></div>
+            <div class="mh-months"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div>
+          </div>
+        </div>
+
+        <!-- Rank Summary & Actions -->
+        <div class="cta-strip">
+          <div>
+            <div class="cta-headline" id="cta-headline">当前综合排名 #1 · 已收录 1 位 Builder</div>
+            <div class="cta-sub">点击下方任意 Builder 右侧「PK」直接 1v1 对比，或导入你的本地凭据实时测算排名（不上传数据）</div>
+          </div>
+          <div class="cta-btns">
+            <button class="btn btn-dark" id="btn-export-rank-png" type="button">保存排名海报</button>
+            <button class="btn btn-ghost" id="btn-start-pk" type="button">发起 1v1 PK</button>
+            <button class="btn btn-ochre" id="btn-submit-me" type="button">提交上榜 ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Board Rankings -->
+      <section class="card board-card">
+        <div class="tab-rail" id="board-tabs"></div>
+        <div class="lb-col-head">
+          <span>RANK</span>
+          <span>BUILDER</span>
+          <span id="col-metric-head">TOKEN 算力</span>
+          <span>1v1</span>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+        <div class="sticky-me" id="sticky-me" style="display:none;"></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Community 2026 Reflections & Quick Join -->
+    <aside class="side-col">
+      <section class="card feed-card">
+        <div class="side-head">
+          <h2 class="side-title">Builder 2026 摘记</h2>
+          <a class="side-link" href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">写一条上榜 ↗</a>
+        </div>
+        <div id="community-feed"></div>
+      </section>
+
+      <section class="card install-card">
+        <div class="side-head" style="margin-bottom:8px;">
+          <h2 class="side-title">参与 2026 年轮榜单</h2>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--sage);">ZERO-UPLOAD</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);">100% 本地只读扫描 Claude Code、Codex、Cursor、Antigravity 等跨端历史，不上传原始对话：</div>
+        <div class="code-box" id="install-cmd">git clone https://github.com/moolukk/annual-rings.git ~/.agents/skills/annual-rings</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-dark" id="btn-copy-install" type="button">复制安装命令</button>
+          <a class="btn btn-ghost" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">先看公开版示例 ↗</a>
+        </div>
+        <ol class="steps-mini">
+          <li>对你的 Agent 说「用 annual-rings 生成 2026 年终总结」。</li>
+          <li>在生成页第 9 页点「查看排行榜 &amp; PK」，浏览器本地实时测算排名。</li>
+          <li>确认仅含汇总刻度无隐私后，一键提 GitHub Issue，审核后自动收录。</li>
+        </ol>
+      </section>
+    </aside>
+  </main>
+
+  <!-- 1v1 PK Modal -->
+  <div class="modal-backdrop" id="pk-modal" role="dialog" aria-modal="true" aria-label="1v1 Builder PK">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">1v1 年轮对决 · Builder PK</h3>
+        <button class="close-btn" id="close-pk" type="button">✕</button>
+      </div>
+      <div id="pk-content"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btn-pk-swap" type="button">更换挑战对手</button>
+        <button class="btn btn-ghost" id="btn-pk-x" type="button">发 X 约战 ↗</button>
+        <button class="btn btn-dark" id="btn-pk-png" type="button">保存 1v1 战报 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Local Receipt Modal -->
+  <div class="modal-backdrop" id="import-modal" role="dialog" aria-modal="true" aria-label="导入榜单凭据">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">导入本地榜单凭据（仅在浏览器测算）</h3>
+        <button class="close-btn" id="close-import" type="button">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">
+        粘贴你在年报第 9 页点击「复制榜单凭据」得到的 JSON（或直接整段粘贴），仅在当前浏览器内存中计算你的排名与 1v1 PK，不会上传到任何服务器。
+      </p>
+      <textarea class="receipt-input" id="receipt-textarea" placeholder='{"handle":"your-name","vibe_mbti":"INTJ · 架构总控师","tokens_yi":180,"est_api_usd":7600,"active_days":165,"longest_streak":24,"leverage_ratio":12.4,"models_used":9,"primary_agent":"Claude Code"}'></textarea>
+      <div id="import-err" style="font-family:var(--mono);font-size:11px;color:var(--coral);min-height:16px;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+        <button class="btn btn-ghost" id="btn-load-demo-challenger" type="button">填入模拟挑战者试玩 PK</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-dark" id="btn-apply-import" type="button">立即测算我的排名</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const REPO = "moolukk/annual-rings";
+    const FALLBACK_DATA = {
+      year: 2026,
+      updated_at: "2026-12-17",
+      entries: [
+        {
+          handle: "moolukk",
+          display_name: "moolukk",
+          mbti_code: "INTJ",
+          mbti_title: "架构总控师",
+          tokens_yi: 466.0,
+          est_api_usd: 19787,
+          active_days: 226,
+          longest_streak: 38,
+          exchanges: 16280,
+          leverage_level: "L5",
+          leverage_ratio: 19.6,
+          models_used: 20,
+          late_night_msgs: 1071,
+          peak_month_msgs: 3129,
+          peak_month_label: "2026.08",
+          peak_day_msgs: 210,
+          peak_day_date: "2026-08-24",
+          primary_agent: "Codex",
+          agents: ["Codex", "Claude Code", "Antigravity", "Cursor"],
+          span: "2026-04-09..2026-12-16",
+          monthly_msgs: [0, 0, 0, 1456, 1656, 1732, 1344, 3129, 2500, 1353, 1882, 1228],
+          weekly_52: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,280,450,510,320,390,410,380,420,440,390,410,380,310,350,360,340,680,790,740,860,640,610,580,520,390,320,280,340,370,410,490,460,440,510,480,460,390],
+          public_url: "./demo/moolukk-2026.html",
+          note: "从 4 月敲到今天，226 天在线、最长连击 38 天，调遣过 20 个前沿模型。100% 本地零上传扫出这一整年的真实年轮。",
+          verified_public: true,
+          submitted_at: "2026-12-17"
+        }
+      ]
+    };
+
+    const BOARDS = [
+      { id: "tokens_yi", idx: "01", label: "算力总榜", col: "TOKEN 算力", unit: "亿", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => `≈ $${fmtNum(e.est_api_usd || 0)} API` },
+      { id: "est_api_usd", idx: "02", label: "API 估值", col: "API 等价估值", unit: "USD", fmt: (v) => "$" + fmtNum(Math.round(v || 0)), sub: (e) => `≈ ${(Number(e.est_api_usd || 0) / 1999).toFixed(1)} 台 iPhone Duo` },
+      { id: "active_days", idx: "03", label: "年度活跃", col: "活跃天数", unit: "天", fmt: (v) => fmtNum(v || 0), sub: (e) => `连击 ${e.longest_streak || 0} 天` },
+      { id: "longest_streak", idx: "04", label: "最长连击", col: "最长连击", unit: "天", fmt: (v) => fmtNum(v || 0), sub: (e) => `全年 ${e.active_days || 0} 天在线` },
+      { id: "leverage_ratio", idx: "05", label: "协同杠杆", col: "每轮撬动步数", unit: "×", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => `${e.leverage_level || "L4"} 自主委派` },
+      { id: "models_used", idx: "06", label: "模型尝鲜", col: "调遣模型数", unit: "个", fmt: (v) => fmtNum(v || 0), sub: (e) => `主力 ${e.primary_agent || "--"}` },
+      { id: "late_night_msgs", idx: "07", label: "深夜夜航", col: "00–05点轮次", unit: "轮", fmt: (v) => fmtNum(v || 0), sub: (e) => `共 ${fmtNum(e.exchanges || 0)} 轮` },
+    ];
+
+    const fmtNum = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : String(n ?? "--"));
+    let boardData = FALLBACK_DATA;
+    let activeBoardId = "tokens_yi";
+    let localMe = null; // Loaded from #me=<base64> or Import modal
+    let currentPkOpponent = null;
+
+    function normalizeEntry(raw) {
+      const e = Object.assign({}, raw || {});
+      e.handle = String(e.handle || "local-builder").replace(/^@+/, "").trim() || "local-builder";
+      e.display_name = e.display_name || e.handle;
+      if (!e.mbti_code && typeof e.vibe_mbti === "string") {
+        const parts = e.vibe_mbti.split("·").map((s) => s.trim());
+        e.mbti_code = parts[0] || "INTJ";
+        e.mbti_title = parts[1] || "终端协作者";
+      }
+      e.mbti_code = e.mbti_code || "INTJ";
+      e.mbti_title = e.mbti_title || "终端协作者";
+      if (e.leverage_ratio == null && typeof e.leverage === "string") {
+        const mLvl = e.leverage.match(/L\d/i);
+        const mRat = e.leverage.match(/([\d.]+)\s*[x×]/i);
+        e.leverage_level = mLvl ? mLvl[0].toUpperCase() : "L4";
+        e.leverage_ratio = mRat ? parseFloat(mRat[1]) : 0;
+      }
+      e.tokens_yi = Number(e.tokens_yi || 0);
+      e.est_api_usd = Number(e.est_api_usd || 0);
+      e.active_days = Number(e.active_days || 0);
+      e.longest_streak = Number(e.longest_streak || 0);
+      e.exchanges = Number(e.exchanges || 0);
+      e.leverage_ratio = Number(e.leverage_ratio || 0);
+      e.leverage_level = e.leverage_level || (e.leverage_ratio >= 18 ? "L5" : e.leverage_ratio >= 8 ? "L4" : "L3");
+      e.models_used = Number(e.models_used || 0);
+      e.late_night_msgs = Number(e.late_night_msgs || 0);
+      e.primary_agent = e.primary_agent || "Codex";
+      return e;
+    }
+
+    function avatarHtml(entry, size = 36) {
+      const initial = (entry.handle || "B")[0].toUpperCase();
+      const isGh = /^[A-Za-z0-9-]+$/.test(entry.handle) && !["local-builder", "your-github-handle", "challenger", "vibe-challenger"].includes(entry.handle);
+      if (!isGh) return `<span class="avatar" style="width:${size}px;height:${size}px;">${initial}</span>`;
+      return `<span class="avatar" style="width:${size}px;height:${size}px;"><img src="https://github.com/${encodeURIComponent(entry.handle)}.png?size=80" alt="${entry.handle}" onerror="const p=this.parentNode;this.remove();if(p)p.textContent='${initial}';" /></span>`;
+    }
+
+    function parseMeFromHash() {
+      try {
+        const h = window.location.hash || "";
+        const m = h.match(/#me=([A-Za-z0-9\-_=%+]+)/);
+        if (!m) return null;
+        let b64 = decodeURIComponent(m[1]).replace(/-/g, "+").replace(/_/g, "/");
+        if (b64.length % 4) b64 += "=".repeat(4 - (b64.length % 4));
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        const jsonStr = new TextDecoder().decode(bytes);
+        return normalizeEntry(JSON.parse(jsonStr));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getCombinedPool() {
+      const base = (boardData.entries || []).map(normalizeEntry);
+      if (!localMe) return base;
+      const exists = base.some((x) => x.handle.toLowerCase() === localMe.handle.toLowerCase());
+      return exists ? base : [...base, Object.assign({ _isPreview: true }, localMe)];
+    }
+
+    function formatRankTag(rk) {
+      if (rk.total <= 1) return "榜首";
+      if (rk.total <= 3) return rk.rank === 1 ? "TOP 1" : `第 ${rk.rank} / ${rk.total}`;
+      return `前 ${rk.topPct}%`;
+    }
+
+    function rankOf(entry, field) {
+      const pool = getCombinedPool().slice().sort((a, b) => (b[field] || 0) - (a[field] || 0));
+      const idx = pool.findIndex((x) => x.handle.toLowerCase() === entry.handle.toLowerCase());
+      const rank = idx >= 0 ? idx + 1 : pool.length;
+      const total = Math.max(1, pool.length);
+      const topPct = Math.max(1, Math.round((rank / total) * 100));
+      const beaten = Math.max(0, total - rank);
+      return { rank, total, topPct, beaten };
+    }
+
+    function buildSubmitIssueUrl(entry) {
+      const clean = {
+        schema: "annual-rings-leaderboard-v1",
+        year: 2026,
+        handle: entry.handle,
+        mbti_code: entry.mbti_code,
+        mbti_title: entry.mbti_title,
+        tokens_yi: entry.tokens_yi,
+        est_api_usd: entry.est_api_usd,
+        active_days: entry.active_days,
+        longest_streak: entry.longest_streak,
+        exchanges: entry.exchanges,
+        leverage_level: entry.leverage_level,
+        leverage_ratio: entry.leverage_ratio,
+        models_used: entry.models_used,
+        late_night_msgs: entry.late_night_msgs,
+        peak_day_msgs: entry.peak_day_msgs || 0,
+        peak_day_date: entry.peak_day_date || "",
+        primary_agent: entry.primary_agent,
+        span: entry.span || "",
+        monthly_msgs: entry.monthly_msgs || [],
+        weekly_52: entry.weekly_52 || [],
+        public_url: entry.public_url || "",
+        note: entry.note || "",
+      };
+      const title = encodeURIComponent(`[2026 榜单] @${clean.handle} · ${clean.mbti_code} · ${clean.tokens_yi}亿 Token`);
+      const body = encodeURIComponent("```json\n" + JSON.stringify(clean, null, 2) + "\n```\n\n> 如已导出脱敏公开页，可将链接填入上方 `public_url` 或直接贴在下方。");
+      return `https://github.com/${REPO}/issues/new?labels=leaderboard&title=${title}&body=${body}`;
+    }
+
+    function renderMeDashboard() {
+      const pool = getCombinedPool();
+      const focus = localMe || pool[0];
+      if (!focus) return;
+
+      const isOfficial = (boardData.entries || []).some((x) => x.handle.toLowerCase() === focus.handle.toLowerCase());
+      document.getElementById("me-avatar").outerHTML = avatarHtml(focus, 40).replace('class="avatar"', 'class="avatar" id="me-avatar"');
+      document.getElementById("me-handle").textContent = `@${focus.handle}`;
+      document.getElementById("me-mbti").textContent = `${focus.mbti_code} · ${focus.mbti_title}`;
+      document.getElementById("me-status").textContent = isOfficial ? "已收录上榜" : "本地预览 · 未上传";
+      document.getElementById("me-span").textContent = `${(focus.span || "2026").replace("..", " → ")} · 主力 ${focus.primary_agent} · ${focus.models_used || "--"} 模型`;
+
+      const pubBtn = document.getElementById("me-public-link");
+      if (focus.public_url) {
+        pubBtn.href = focus.public_url;
+        pubBtn.style.display = "inline-flex";
+      } else {
+        pubBtn.style.display = "none";
+      }
+
+      // 4 Archival Ring Medallions
+      const medSpecs = [
+        { board: "tokens_yi", title: "算力总榜", val: `${focus.tokens_yi}亿`, color: "#3A678C" },
+        { board: "active_days", title: "年度活跃", val: `${focus.active_days}天`, color: "#518A66" },
+        { board: "longest_streak", title: "最长连击", val: `${focus.longest_streak}天`, color: "#C08526" },
+        { board: "leverage_ratio", title: "协同杠杆", val: `${focus.leverage_ratio}×`, color: "#7968A3" },
+      ];
+      const mg = document.getElementById("medallions-grid");
+      mg.innerHTML = "";
+      medSpecs.forEach((m) => {
+        const rk = rankOf(focus, m.board);
+        const circ = 2 * Math.PI * 38;
+        const fillFrac = Math.max(0.18, 1 - (rk.rank - 1) / Math.max(1, rk.total));
+        const dashOffset = (circ * (1 - fillFrac)).toFixed(1);
+        const div = document.createElement("div");
+        div.className = "medallion" + (activeBoardId === m.board ? " active" : "");
+        div.innerHTML = `
+          <div class="med-ring-wrap">
+            <svg viewBox="0 0 92 92">
+              <circle cx="46" cy="46" r="42" fill="none" stroke="rgba(28,28,25,0.08)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(28,28,25,0.08)" stroke-width="4.5"/>
+              <circle cx="46" cy="46" r="38" fill="none" stroke="${m.color}" stroke-width="4.5" stroke-linecap="round"
+                      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 46 46)"/>
+              <circle cx="46" cy="46" r="31" fill="none" stroke="rgba(28,28,25,0.07)" stroke-width="1"/>
+            </svg>
+            <div class="med-center">
+              <div class="med-big">#${rk.rank}</div>
+              <div class="med-pct">${formatRankTag(rk)}</div>
+            </div>
+          </div>
+          <div class="med-title">${m.title} · ${m.val}</div>
+          <div class="med-sub">${rk.beaten > 0 ? `领先 ${rk.beaten} 人` : `共 ${rk.total} 位 Builder`}</div>`;
+        div.addEventListener("click", () => { activeBoardId = m.board; renderAll(); });
+        mg.appendChild(div);
+      });
+
+      // 52-week or 12-month mini activity bars
+      const barsWrap = document.getElementById("mh-bars");
+      barsWrap.innerHTML = "";
+      const series = (focus.weekly_52 && focus.weekly_52.length >= 12)
+        ? focus.weekly_52
+        : (() => {
+            const m12 = (focus.monthly_msgs && focus.monthly_msgs.length === 12) ? focus.monthly_msgs : new Array(12).fill(0);
+            const arr = [];
+            m12.forEach((v) => { for (let k = 0; k < 4; k++) arr.push(v / 4); });
+            return arr;
+          })();
+      const maxS = Math.max(...series, 1);
+      barsWrap.style.gridTemplateColumns = `repeat(${series.length}, 1fr)`;
+      series.forEach((v) => {
+        const col = document.createElement("div");
+        col.className = "mh-col";
+        const ratio = v / maxS;
+        const h = v > 0 ? Math.max(12, Math.round(ratio * 100)) : 8;
+        col.style.height = `${h}%`;
+        col.style.background = v <= 0 ? "rgba(28,28,25,0.07)" : (ratio > 0.78 ? "#C08526" : (ratio > 0.4 ? "#3A678C" : "#9DC2DD"));
+        col.style.opacity = v > 0 ? "0.88" : "0.7";
+        barsWrap.appendChild(col);
+      });
+      document.getElementById("mh-meta").innerHTML =
+        `活跃 ${focus.active_days} 天 · 最长连击 ${focus.longest_streak} 天<br/>${focus.peak_day_msgs ? `单日峰值 ${String(focus.peak_day_date || "").slice(5)} · ${focus.peak_day_msgs} 轮` : `全年共 ${fmtNum(focus.exchanges)} 轮对话`}`;
+
+      const rkMain = rankOf(focus, activeBoardId);
+      const bObj = BOARDS.find((b) => b.id === activeBoardId) || BOARDS[0];
+      const rankBadge = rkMain.total <= 3
+        ? (rkMain.total === 1 ? "榜首" : `${rkMain.rank} / ${rkMain.total}`)
+        : `前 ${rkMain.topPct}%`;
+      document.getElementById("cta-headline").textContent =
+        `${bObj.label}排名 #${rkMain.rank}（${rankBadge}）· 共 ${rkMain.total} 位 Builder`;
+
+      document.getElementById("btn-submit-me").onclick = () => {
+        window.open(buildSubmitIssueUrl(focus), "_blank", "noopener");
+      };
+    }
+
+    function renderBoardTabs() {
+      const wrap = document.getElementById("board-tabs");
+      wrap.innerHTML = "";
+      BOARDS.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (b.id === activeBoardId ? " active" : "");
+        btn.innerHTML = `<span class="tab-idx">${b.idx}</span>${b.label}`;
+        btn.addEventListener("click", () => {
+          activeBoardId = b.id;
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderLeaderboardList() {
+      const bObj = BOARDS.find((b) => b.id === activeBoardId) || BOARDS[0];
+      document.getElementById("col-metric-head").textContent = bObj.col;
+      const pool = getCombinedPool().slice().sort((a, b) => (b[bObj.id] || 0) - (a[bObj.id] || 0));
+      const listEl = document.getElementById("lb-list");
+      listEl.innerHTML = "";
+
+      const focusHandle = (localMe ? localMe.handle : (pool[0] && pool[0].handle) || "").toLowerCase();
+
+      pool.forEach((e, idx) => {
+        const rank = idx + 1;
+        const isMe = e.handle.toLowerCase() === focusHandle && !!localMe;
+        const row = document.createElement("div");
+        row.className = "lb-row" + (rank <= 3 ? " top-accent" : "") + (isMe ? " is-me" : "");
+        const rCls = rank === 1 ? "top1" : (rank === 2 ? "top2" : (rank === 3 ? "top3" : ""));
+        const pubLink = e.public_url ? ` · <a href="${e.public_url}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;">年报 ↗</a>` : "";
+        row.innerHTML = `
+          <div class="rank-num ${rCls}">#${rank}</div>
+          <div class="builder-cell">
+            ${avatarHtml(e, 34)}
+            <div class="builder-meta">
+              <div class="builder-top">
+                <a class="builder-name" href="https://github.com/${encodeURIComponent(e.handle)}" target="_blank" rel="noopener">@${e.handle}</a>
+                <span class="mbti-tag">${e.mbti_code}</span>
+                ${e._isPreview ? `<span class="status-pill">本地预览</span>` : ""}
+              </div>
+              <div class="builder-sub">${e.mbti_title} · ${e.primary_agent} (${e.models_used || "--"} models)${pubLink}</div>
+            </div>
+          </div>
+          <div class="score-cell">
+            <div class="score-val">${bObj.fmt(e[bObj.id])}<span class="score-unit">${bObj.unit === "USD" ? "" : bObj.unit}</span></div>
+            <div class="score-sub">${bObj.sub(e)}</div>
+          </div>
+          <button type="button" class="pk-btn" data-handle="${e.handle}">PK</button>`;
+        row.querySelector(".pk-btn").addEventListener("click", () => openPkModal(e));
+        listEl.appendChild(row);
+      });
+
+      // Honest open slot invitation row for early open-source community
+      if (pool.length < 12) {
+        const slot = document.createElement("div");
+        slot.className = "ghost-slot";
+        slot.innerHTML = `
+          <span><strong>#${pool.length + 1}</strong> 虚位以待 — 100% 本地跑完 Skill，提交零隐私凭据即可占据下一席</span>
+          <a class="btn btn-ghost" href="https://github.com/${REPO}/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">占据 #${pool.length + 1} ↗</a>`;
+        listEl.appendChild(slot);
+      }
+
+      // Sticky "My Row" bar when localMe is loaded
+      const sticky = document.getElementById("sticky-me");
+      if (localMe) {
+        const rk = rankOf(localMe, bObj.id);
+        sticky.style.display = "flex";
+        sticky.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="font-family:var(--mono);color:var(--ochre);">#${rk.rank}</strong>
+            ${avatarHtml(localMe, 28)}
+            <span style="font-weight:600;">@${localMe.handle}</span>
+            <span class="mbti-tag">${formatRankTag(rk)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-family:var(--mono);font-weight:600;">${bObj.fmt(localMe[bObj.id])} ${bObj.unit === "USD" ? "" : bObj.unit}</span>
+            <a class="btn btn-ochre" href="${buildSubmitIssueUrl(localMe)}" target="_blank" rel="noopener">正式上榜 ↗</a>
+          </div>`;
+      } else {
+        sticky.style.display = "none";
+      }
+    }
+
+    function renderCommunityFeed() {
+      const feed = document.getElementById("community-feed");
+      feed.innerHTML = "";
+      const entries = (boardData.entries || []).map(normalizeEntry);
+      entries.forEach((e) => {
+        const div = document.createElement("article");
+        div.className = "note-item";
+        div.innerHTML = `
+          <div class="note-author">
+            ${avatarHtml(e, 34)}
+            <div>
+              <div style="display:flex;align-items:center;gap:7px;">
+                <strong style="font-size:13.5px;">@${e.handle}</strong>
+                <span class="mbti-tag">${e.mbti_code} · ${e.mbti_title}</span>
+              </div>
+              <div style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3);">${e.submitted_at || "2026"} · ${e.primary_agent}</div>
+            </div>
+          </div>
+          <p class="note-body">${e.note || "已提交 2026 跨端年轮档案。"}</p>
+          <div class="note-chips">
+            <span class="mini-chip">${e.tokens_yi} 亿 Token</span>
+            <span class="mini-chip">${e.active_days} 天活跃</span>
+            <span class="mini-chip">${e.longest_streak} 天连击</span>
+            <span class="mini-chip">${e.leverage_level} · ${e.leverage_ratio}×</span>
+          </div>
+          <div class="note-actions">
+            ${e.public_url ? `<a class="btn btn-ghost" href="${e.public_url}" target="_blank" rel="noopener">翻阅 2026 年报 ↗</a>` : ""}
+            <button type="button" class="btn btn-ghost note-pk-btn">与 TA 1v1 PK</button>
+          </div>`;
+        div.querySelector(".note-pk-btn").addEventListener("click", () => openPkModal(e));
+        feed.appendChild(div);
+      });
+    }
+
+    /* -----------------------------------------------------------
+       1v1 Builder PK Modal & Canvas Battle Card PNG Export
+       ----------------------------------------------------------- */
+    function getSampleChallenger() {
+      return normalizeEntry({
+        handle: "vibe-challenger",
+        mbti_code: "ENTP",
+        mbti_title: "边界爆破手",
+        tokens_yi: 218.4,
+        est_api_usd: 9240,
+        active_days: 174,
+        longest_streak: 29,
+        exchanges: 9840,
+        leverage_level: "L4",
+        leverage_ratio: 13.8,
+        models_used: 14,
+        late_night_msgs: 1420,
+        primary_agent: "Claude Code",
+      });
+    }
+
+    function openPkModal(opponent) {
+      const pool = getCombinedPool();
+      let me = localMe;
+      if (!me) {
+        // If visitor hasn't imported own receipt, let them preview PK against sample challenger (or pick another entry)
+        const other = pool.find((x) => x.handle !== opponent.handle);
+        me = other || getSampleChallenger();
+      } else if (me.handle.toLowerCase() === opponent.handle.toLowerCase()) {
+        const other = pool.find((x) => x.handle.toLowerCase() !== me.handle.toLowerCase());
+        opponent = other || getSampleChallenger();
+      }
+      currentPkOpponent = { me, opp: opponent };
+
+      const metrics = [
+        { lbl: "Token 算力 (亿)", a: me.tokens_yi, b: opponent.tokens_yi, fa: `${me.tokens_yi}亿`, fb: `${opponent.tokens_yi}亿` },
+        { lbl: "API 等价估值", a: me.est_api_usd, b: opponent.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opponent.est_api_usd)}` },
+        { lbl: "全年活跃天数", a: me.active_days, b: opponent.active_days, fa: `${me.active_days}天`, fb: `${opponent.active_days}天` },
+        { lbl: "最长连击天数", a: me.longest_streak, b: opponent.longest_streak, fa: `${me.longest_streak}天`, fb: `${opponent.longest_streak}天` },
+        { lbl: "每轮协同杠杆", a: me.leverage_ratio, b: opponent.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opponent.leverage_ratio}×` },
+        { lbl: "调遣前沿模型", a: me.models_used, b: opponent.models_used, fa: `${me.models_used}个`, fb: `${opponent.models_used}个` },
+      ];
+      let winA = 0, winB = 0;
+      metrics.forEach((m) => { if (m.a > m.b) winA++; else if (m.b > m.a) winB++; });
+
+      const mbtiLine = me.mbti_code === opponent.mbti_code
+        ? `同为 ${me.mbti_code}（${me.mbti_title}），同频硬刚，纯粹拼出勤与算力厚度。`
+        : `${me.mbti_code}（${me.mbti_title}）对阵 ${opponent.mbti_code}（${opponent.mbti_title}）——两种截然不同的终端协作流派。`;
+
+      document.getElementById("pk-content").innerHTML = `
+        ${!localMe ? `<div style="font-family:var(--mono);font-size:10.5px;color:var(--blue);background:rgba(201,223,238,0.24);padding:7px 10px;border-radius:7px;margin-bottom:12px;">当前为示例挑战者演示；点顶部「导入凭据查排名」载入你自己的真实 2026 数据即可亲自挑战 @${opponent.handle}。</div>` : ""}
+        <div class="pk-versus">
+          <div class="pk-player">
+            ${avatarHtml(me, 46)}
+            <strong>@${me.handle}</strong>
+            <span class="mbti-tag">${me.mbti_code}</span>
+          </div>
+          <div class="pk-score-badge">${winA} : ${winB}</div>
+          <div class="pk-player">
+            ${avatarHtml(opponent, 46)}
+            <strong>@${opponent.handle}</strong>
+            <span class="mbti-tag">${opponent.mbti_code}</span>
+          </div>
+        </div>
+        <div class="pk-bars">
+          ${metrics.map((m) => {
+            const mx = Math.max(m.a, m.b, 1);
+            const pa = Math.max(8, Math.round((m.a / mx) * 100));
+            const pb = Math.max(8, Math.round((m.b / mx) * 100));
+            return `<div>
+              <div class="pk-row-head">
+                <span class="${m.a >= m.b ? "win" : ""}">${m.fa}</span>
+                <span style="color:var(--ink-3);">${m.lbl}</span>
+                <span class="${m.b >= m.a ? "win" : ""}">${m.fb}</span>
+              </div>
+              <div class="pk-dual-track">
+                <div class="pk-half left"><div class="pk-fill" style="width:${pa}%;background:${m.a >= m.b ? "#C08526" : "#9DC2DD"};"></div></div>
+                <div class="pk-half"><div class="pk-fill" style="width:${pb}%;background:${m.b >= m.a ? "#C08526" : "#9DC2DD"};"></div></div>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="pk-verdict">${mbtiLine}</div>`;
+
+      document.getElementById("pk-modal").classList.add("open");
+    }
+
+    function exportPkPng() {
+      if (!currentPkOpponent) return;
+      const { me, opp } = currentPkOpponent;
+      const W = 1080, H = 1350;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#FAF8F3"; ctx.fillRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(180, 200, 10, 180, 200, 680);
+      g1.addColorStop(0, "rgba(196,222,240,0.55)"); g1.addColorStop(1, "rgba(196,222,240,0)");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(900, 1100, 10, 900, 1100, 660);
+      g2.addColorStop(0, "rgba(244,231,185,0.62)"); g2.addColorStop(1, "rgba(244,231,185,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(28,28,25,0.18)"; ctx.lineWidth = 2;
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+
+      ctx.font = '500 20px Menlo, monospace'; ctx.fillStyle = "#6C695F";
+      ctx.fillText("ANNUAL RINGS · 2026 BUILDER 1V1 PK", 84, 118);
+
+      const metrics = [
+        { lbl: "TOKEN 算力", a: me.tokens_yi, b: opp.tokens_yi, fa: `${me.tokens_yi}亿`, fb: `${opp.tokens_yi}亿` },
+        { lbl: "API 估值", a: me.est_api_usd, b: opp.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opp.est_api_usd)}` },
+        { lbl: "年度活跃", a: me.active_days, b: opp.active_days, fa: `${me.active_days}天`, fb: `${opp.active_days}天` },
+        { lbl: "最长连击", a: me.longest_streak, b: opp.longest_streak, fa: `${me.longest_streak}天`, fb: `${opp.longest_streak}天` },
+        { lbl: "协同杠杆", a: me.leverage_ratio, b: opp.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opp.leverage_ratio}×` },
+        { lbl: "模型尝鲜", a: me.models_used, b: opp.models_used, fa: `${me.models_used}个`, fb: `${opp.models_used}个` },
+      ];
+      let winA = 0, winB = 0;
+      metrics.forEach((m) => { if (m.a > m.b) winA++; else if (m.b > m.a) winB++; });
+
+      ctx.font = '500 44px "Songti SC", Georgia, serif'; ctx.fillStyle = "#1C1C19";
+      ctx.fillText(`@${me.handle}`, 84, 224);
+      ctx.textAlign = "right";
+      ctx.fillText(`@${opp.handle}`, W - 84, 224);
+      ctx.textAlign = "center";
+      ctx.font = '600 54px "Songti SC", Georgia, serif'; ctx.fillStyle = "#C08526";
+      ctx.fillText(`${winA} : ${winB}`, W / 2, 232);
+
+      ctx.font = '400 20px Menlo, monospace'; ctx.fillStyle = "#3A678C";
+      ctx.textAlign = "left"; ctx.fillText(`${me.mbti_code} · ${me.mbti_title}`, 84, 268);
+      ctx.textAlign = "right"; ctx.fillText(`${opp.mbti_code} · ${opp.mbti_title}`, W - 84, 268);
+
+      let y = 365;
+      const barHalf = 420;
+      metrics.forEach((m) => {
+        const mx = Math.max(m.a, m.b, 1);
+        ctx.textAlign = "left"; ctx.font = '600 24px Menlo, monospace';
+        ctx.fillStyle = m.a >= m.b ? "#C08526" : "#54534B";
+        ctx.fillText(m.fa, 84, y);
+        ctx.textAlign = "center"; ctx.font = '400 20px "PingFang SC", sans-serif'; ctx.fillStyle = "#87847A";
+        ctx.fillText(m.lbl, W / 2, y);
+        ctx.textAlign = "right"; ctx.font = '600 24px Menlo, monospace';
+        ctx.fillStyle = m.b >= m.a ? "#C08526" : "#54534B";
+        ctx.fillText(m.fb, W - 84, y);
+
+        ctx.fillStyle = "rgba(28,28,25,0.08)";
+        ctx.fillRect(84, y + 18, barHalf, 14);
+        ctx.fillRect(W / 2 + 36, y + 18, barHalf, 14);
+
+        const wa = Math.max(18, (m.a / mx) * barHalf);
+        const wb = Math.max(18, (m.b / mx) * barHalf);
+        ctx.fillStyle = m.a >= m.b ? "#C08526" : "#7FA6C4";
+        ctx.fillRect(84 + (barHalf - wa), y + 18, wa, 14);
+        ctx.fillStyle = m.b >= m.a ? "#C08526" : "#7FA6C4";
+        ctx.fillRect(W / 2 + 36, y + 18, wb, 14);
+        y += 126;
+      });
+
+      ctx.textAlign = "left"; ctx.font = '400 18px Menlo, monospace'; ctx.fillStyle = "#6C695F";
+      ctx.fillText("https://moolukk.github.io/annual-rings/", 84, H - 82);
+      ctx.textAlign = "right";
+      ctx.fillText("100% LOCAL · ZERO UPLOAD", W - 84, H - 82);
+
+      const link = document.createElement("a");
+      link.download = `annual-rings-2026-pk-${me.handle}-vs-${opp.handle}.png`;
+      link.href = c.toDataURL("image/png");
+      link.click();
+    }
+
+    function exportRankPosterPng() {
+      const pool = getCombinedPool();
+      const focus = localMe || pool[0];
+      if (!focus) return;
+      const W = 1080, H = 1350;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#FAF8F3"; ctx.fillRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(180, 180, 10, 180, 180, 720);
+      g1.addColorStop(0, "rgba(196,222,240,0.58)"); g1.addColorStop(1, "rgba(196,222,240,0)");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(900, 1120, 10, 900, 1120, 680);
+      g2.addColorStop(0, "rgba(244,231,185,0.62)"); g2.addColorStop(1, "rgba(244,231,185,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(28,28,25,0.18)"; ctx.lineWidth = 2;
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+
+      ctx.font = '500 20px Menlo, monospace'; ctx.fillStyle = "#6C695F";
+      ctx.fillText("ANNUAL RINGS · 2026 COMMUNITY LEADERBOARD", 84, 118);
+
+      ctx.font = '500 62px "Songti SC", Georgia, serif'; ctx.fillStyle = "#1C1C19";
+      ctx.fillText(`@${focus.handle}`, 84, 224);
+      ctx.font = '500 28px "PingFang SC", sans-serif'; ctx.fillStyle = "#3A678C";
+      ctx.fillText(`${focus.mbti_code} · ${focus.mbti_title}   |   ${focus.leverage_level} · ${focus.leverage_ratio}×`, 84, 276);
+
+      const rkTok = rankOf(focus, "tokens_yi");
+      const rkDay = rankOf(focus, "active_days");
+      const rkStr = rankOf(focus, "longest_streak");
+      const rkLev = rankOf(focus, "leverage_ratio");
+      const items = [
+        { k: "算力总榜", v: `#${rkTok.rank}`, sub: `${focus.tokens_yi} 亿 Token · ≈$${fmtNum(focus.est_api_usd)}` },
+        { k: "年度活跃榜", v: `#${rkDay.rank}`, sub: `${focus.active_days} 天在线 · 共 ${fmtNum(focus.exchanges)} 轮` },
+        { k: "最长连击榜", v: `#${rkStr.rank}`, sub: `连续 ${focus.longest_streak} 天不断更` },
+        { k: "协同杠杆榜", v: `#${rkLev.rank}`, sub: `每句话驱动 ${focus.leverage_ratio} 步 · ${focus.models_used} 模型` },
+      ];
+      items.forEach((it, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const x = 84 + col * 468, y = 355 + row * 290;
+        ctx.strokeStyle = "rgba(28,28,25,0.16)"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(x, y, 444, 256);
+        ctx.font = '400 20px Menlo, monospace'; ctx.fillStyle = "#6C695F";
+        ctx.fillText(it.k, x + 28, y + 48);
+        ctx.font = '500 84px "Songti SC", Georgia, serif'; ctx.fillStyle = i === 0 ? "#C08526" : "#1C1C19";
+        ctx.fillText(it.v, x + 28, y + 154);
+        ctx.font = '400 21px "PingFang SC", sans-serif'; ctx.fillStyle = "#54534B";
+        ctx.fillText(it.sub, x + 28, y + 214);
+      });
+
+      ctx.font = '500 32px "Songti SC", Georgia, serif'; ctx.fillStyle = "#1C1C19";
+      ctx.fillText("时间落成新的年轮，2026 本地零上传社区榜单。", 84, 1060);
+      ctx.font = '400 18px Menlo, monospace'; ctx.fillStyle = "#6C695F";
+      ctx.fillText("https://moolukk.github.io/annual-rings/", 84, H - 82);
+      ctx.textAlign = "right"; ctx.fillText("ZERO-UPLOAD · LOCAL ANNUAL RINGS", W - 84, H - 82);
+
+      const link = document.createElement("a");
+      link.download = `annual-rings-2026-rank-${focus.handle}.png`;
+      link.href = c.toDataURL("image/png");
+      link.click();
+    }
+
+    function renderAll() {
+      renderMeDashboard();
+      renderBoardTabs();
+      renderLeaderboardList();
+      renderCommunityFeed();
+    }
+
+    // Wire UI buttons
+    document.getElementById("close-pk").addEventListener("click", () => document.getElementById("pk-modal").classList.remove("open"));
+    document.getElementById("pk-modal").addEventListener("click", (e) => { if (e.target.id === "pk-modal") e.target.classList.remove("open"); });
+    document.getElementById("btn-pk-png").addEventListener("click", exportPkPng);
+    document.getElementById("btn-pk-x").addEventListener("click", () => {
+      if (!currentPkOpponent) return;
+      const { me, opp } = currentPkOpponent;
+      const txt = `2026 年轮 1v1 PK：@${me.handle} (${me.mbti_code} · ${me.tokens_yi}亿 Token) vs @${opp.handle} (${opp.mbti_code} · ${opp.tokens_yi}亿 Token)\n来测测你的 2026 跨端 AI 年轮排名（100% 本地零上传）：https://moolukk.github.io/annual-rings/`;
+      window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    });
+    document.getElementById("btn-pk-swap").addEventListener("click", () => {
+      const pool = getCombinedPool();
+      if (pool.length <= 1) {
+        document.getElementById("pk-modal").classList.remove("open");
+        document.getElementById("import-modal").classList.add("open");
+        return;
+      }
+      const next = pool.find((x) => currentPkOpponent && x.handle !== currentPkOpponent.opp.handle && x.handle !== currentPkOpponent.me.handle) || pool[0];
+      openPkModal(next);
+    });
+    document.getElementById("btn-start-pk").addEventListener("click", () => {
+      const pool = getCombinedPool();
+      const opp = pool.find((x) => !localMe || x.handle.toLowerCase() !== localMe.handle.toLowerCase()) || pool[0];
+      if (opp) openPkModal(opp);
+    });
+    document.getElementById("btn-export-rank-png").addEventListener("click", exportRankPosterPng);
+
+    document.getElementById("btn-open-import").addEventListener("click", () => document.getElementById("import-modal").classList.add("open"));
+    document.getElementById("close-import").addEventListener("click", () => document.getElementById("import-modal").classList.remove("open"));
+    document.getElementById("import-modal").addEventListener("click", (e) => { if (e.target.id === "import-modal") e.target.classList.remove("open"); });
+    document.getElementById("btn-load-demo-challenger").addEventListener("click", () => {
+      document.getElementById("receipt-textarea").value = JSON.stringify(getSampleChallenger(), null, 2);
+      document.getElementById("import-err").textContent = "";
+    });
+    document.getElementById("btn-apply-import").addEventListener("click", () => {
+      const raw = (document.getElementById("receipt-textarea").value || "").trim();
+      const errEl = document.getElementById("import-err");
+      try {
+        // Extract JSON block even if user pasted full Markdown receipt
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("未检测到 JSON 凭据");
+        const parsed = JSON.parse(jsonMatch[0]);
+        localMe = normalizeEntry(parsed);
+        errEl.textContent = "";
+        document.getElementById("import-modal").classList.remove("open");
+        renderAll();
+      } catch (err) {
+        errEl.textContent = "解析失败：" + (err.message || "请确认粘贴的是完整的榜单 JSON 凭据。");
+      }
+    });
+
+    document.getElementById("btn-copy-install").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent.trim());
+        document.getElementById("btn-copy-install").textContent = "已复制命令 ✓";
+        setTimeout(() => { document.getElementById("btn-copy-install").textContent = "复制安装命令"; }, 1800);
+      } catch (_) {}
+    });
+
+    // Boot: parse #me= hash + fetch live docs/data/2026.json
+    localMe = parseMeFromHash();
+    window.addEventListener("hashchange", () => {
+      const parsed = parseMeFromHash();
+      if (parsed) { localMe = parsed; renderAll(); }
+    });
+    fetch("./data/2026.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : FALLBACK_DATA))
+      .then((data) => { if (data && Array.isArray(data.entries)) boardData = data; renderAll(); })
+      .catch(() => { renderAll(); });
+  })();
+  </script>
+</body>
+</html>

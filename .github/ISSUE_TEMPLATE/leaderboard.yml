@@ -1,0 +1,48 @@
+name: "🏆 2026 社区年轮排行榜上榜申请"
+description: "提交 annual-rings 导出的零隐私汇总凭据，审核通过后自动写入排行榜与 README 首页"
+title: "[2026 榜单] @你的GitHub用户名"
+labels: ["leaderboard"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        在本地生成的年报第 9 页点击 **「复制榜单凭据」** 或 **「查看排行榜 & PK」→「提交上榜」**，将 JSON 粘贴到下方即可。
+        仅收录汇总数字、Vibe MBTI 与可选公开页链接，**严禁粘贴任何私人对话原句或敏感路径**。
+  - type: textarea
+    id: receipt
+    attributes:
+      label: 榜单 JSON 凭据（必填）
+      description: 粘贴 annual-rings 导出的 JSON 代码块
+      placeholder: |
+        {
+          "schema": "annual-rings-leaderboard-v1",
+          "year": 2026,
+          "handle": "your-github-handle",
+          "mbti_code": "INTJ",
+          "mbti_title": "架构总控师",
+          "tokens_yi": 180.5,
+          "est_api_usd": 7600,
+          "active_days": 165,
+          "longest_streak": 24,
+          "exchanges": 8200,
+          "leverage_level": "L4",
+          "leverage_ratio": 12.4,
+          "models_used": 9,
+          "late_night_msgs": 410,
+          "primary_agent": "Claude Code",
+          "span": "2026-01-12..2026-12-16"
+        }
+    validations:
+      required: true
+  - type: input
+    id: public_url
+    attributes:
+      label: 脱敏公开年报链接（可选，强烈推荐）
+      description: 若已通过「导出公开网页」部署到 GitHub Pages 或个人网站，可贴在这里展示在榜单与社区摘记中
+      placeholder: https://your-site.example/annual-rings-2026-public.html
+  - type: textarea
+    id: note
+    attributes:
+      label: 2026 一句话摘记（可选，<= 160 字）
+      description: 会显示在排行榜右侧的「Builder 2026 摘记」栏中
+      placeholder: 今年和 AI 一起做的最爽的一个项目，或者一条给明年的短注。

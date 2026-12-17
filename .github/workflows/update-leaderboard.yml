@@ -1,0 +1,90 @@
+name: Update Community Leaderboard
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+jobs:
+  approve-entry:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Save issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.md
+
+      - name: Validate & update leaderboard JSON + README
+        id: update
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          OUT=$(python3 scripts/update_leaderboard.py \
+            --data docs/data/2026.json \
+            --readme README.md \
+            --issue-body-file /tmp/issue_body.md \
+            --author "$ISSUE_AUTHOR")
+          echo "summary=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated leaderboard
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/2026.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(leaderboard): add @${ISSUE_AUTHOR}"
+            git push
+          fi
+
+      - name: Comment rank confirmation & close issue
+        uses: actions/github-script@v7
+        env:
+          SUMMARY: ${{ steps.update.outputs.summary }}
+        with:
+          script: |
+            const summary = process.env.SUMMARY || "updated";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `已自动收录到 **Annual Rings 2026 社区排行榜**（${summary}）！\n\nGitHub Pages 正在同步更新，约 30 秒后可在交互式排行榜查看你的排名与 1v1 PK：https://moolukk.github.io/annual-rings/`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
+
+  redeploy-pages:
+    needs: approve-entry
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload docs artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

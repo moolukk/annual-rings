@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="squircleClip">
+      <rect x="20" y="20" width="472" height="472" rx="108"/>
+    </clipPath>
+
+    <radialGradient id="monetBlue" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#C1DCF0" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#C1DCF0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="monetSun" cx="84%" cy="84%" r="66%">
+      <stop offset="0%" stop-color="#F2E1AD" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F2E1AD" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="paperBevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1C1C19" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <linearGradient id="ochreRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D49834"/>
+      <stop offset="100%" stop-color="#A86D17"/>
+    </linearGradient>
+
+    <!-- Tactile Fine Cotton Archival Paper Micro-Relief Filter -->
+    <filter id="cottonPaper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.08" numOctaves="4" seed="14" result="fineNoise"/>
+      <feDiffuseLighting in="fineNoise" lighting-color="#FFFDF8" surfaceScale="0.68" result="paperRelief">
+        <feDistantLight azimuth="48" elevation="66"/>
+      </feDiffuseLighting>
+      <feColorMatrix in="paperRelief" type="saturate" values="0.18" result="warmPaper"/>
+    </filter>
+
+    <!-- Subtle Organic Ink Fiber Grain Overlay -->
+    <filter id="paperSpeckle" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="7" result="cloud"/>
+      <feColorMatrix in="cloud" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.49  0 0 0 0 0.38  0 0 0 0.14 0"/>
+    </filter>
+  </defs>
+
+  <!-- Clipped Squircle Base with Monet Wash + Tactile Cotton Paper Texture -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="20" y="20" width="472" height="472" fill="#FAF7F0"/>
+    <rect x="20" y="20" width="472" height="472" fill="url(#monetBlue)"/>
+    <rect x="20" y="20" width="472" height="472" fill="url(#monetSun)"/>
+    <!-- Cotton paper relief weave -->
+    <rect x="20" y="20" width="472" height="472" filter="url(#cottonPaper)" opacity="0.30" style="mix-blend-mode:multiply;"/>
+    <!-- Soft organic pulp tone variation -->
+    <rect x="20" y="20" width="472" height="472" filter="url(#paperSpeckle)" opacity="0.42"/>
+    <!-- Subtle warm fiber lines -->
+    <g stroke="#8E7F64" stroke-opacity="0.065" stroke-width="1" stroke-linecap="round">
+      <path d="M56 124 Q142 120 218 128"/>
+      <path d="M312 96 Q388 102 448 94"/>
+      <path d="M84 398 Q174 392 246 402"/>
+      <path d="M294 426 Q378 418 446 428"/>
+      <path d="M72 268 Q112 272 146 266"/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Letterpress Edge & Inner Highlight -->
+  <rect x="21.5" y="21.5" width="469" height="469" rx="106.5" stroke="#1C1C19" stroke-opacity="0.17" stroke-width="3"/>
+  <rect x="25" y="25" width="462" height="462" rx="103" stroke="url(#paperBevel)" stroke-width="2"/>
+
+  <!-- Subtle Drafting Crosshairs & Outer 24H Chronometer Hairline -->
+  <g stroke="#1C1C19" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round">
+    <line x1="256" y1="60" x2="256" y2="76"/>
+    <line x1="256" y1="436" x2="256" y2="452"/>
+    <line x1="60" y1="256" x2="76" y2="256"/>
+    <line x1="436" y1="256" x2="452" y2="256"/>
+    <line x1="354" y1="86" x2="348" y2="96"/>
+    <line x1="426" y1="158" x2="416" y2="164"/>
+    <line x1="426" y1="354" x2="416" y2="348"/>
+    <line x1="354" y1="426" x2="348" y2="416"/>
+    <line x1="158" y1="426" x2="164" y2="416"/>
+    <line x1="86" y1="354" x2="96" y2="348"/>
+    <line x1="86" y1="158" x2="96" y2="164"/>
+    <line x1="158" y1="86" x2="164" y2="96"/>
+  </g>
+  <circle cx="256" cy="256" r="196" stroke="#1C1C19" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- 5 Organic Botanical Annual Rings -->
+  <path d="M256 90 C346 88, 418 156, 421 248 C424 342, 355 418, 260 422 C164 426, 92 356, 90 262 C88 166, 162 92, 256 90 Z"
+        stroke="#3A678C" stroke-opacity="0.48" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M255 120 C328 118, 392 174, 392 250 C392 329, 336 392, 258 393 C178 394, 120 336, 118 258 C116 180, 178 122, 255 120 Z"
+        stroke="url(#ochreRing)" stroke-width="8.5" stroke-linecap="round"/>
+
+  <path d="M258 154 C314 152, 358 194, 357 254 C356 312, 312 358, 254 358 C196 358, 154 316, 155 256 C156 198, 200 156, 258 154 Z"
+        stroke="#274A68" stroke-opacity="0.80" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M254 188 C294 186, 325 215, 324 256 C323 295, 294 326, 255 324 C216 322, 187 294, 188 254 C189 216, 218 190, 254 188 Z"
+        stroke="#1C1C19" stroke-opacity="0.64" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M256 218 C277 217, 295 234, 294 256 C293 277, 276 294, 255 294 C235 294, 218 278, 219 256 C220 235, 236 219, 256 218 Z"
+        stroke="#1C1C19" stroke-opacity="0.36" stroke-width="3.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+
+  <!-- Late-Night Dashed Auxiliary Hand (01:00) -->
+  <line x1="256" y1="256" x2="298" y2="108" stroke="#C08526" stroke-opacity="0.68" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+
+  <!-- Peak-Hour Precision Watch Needle (11:00) -->
+  <line x1="268" y1="296" x2="214" y2="106" stroke="#1C1C19" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Center Pith Hub -->
+  <circle cx="256" cy="256" r="16" fill="#FAF7F0" stroke="#1C1C19" stroke-width="5"/>
+  <circle cx="256" cy="256" r="6.5" fill="#C08526"/>
+</svg>
