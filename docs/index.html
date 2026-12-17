@@ -3,601 +3,747 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>年轮 · 2026 社区榜</title>
+<title>年轮 · 2026 排行榜</title>
 <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #fafaf8;
     --bg-2: #f3f2ef;
-    --soft: #f6f5f2;
-    --card: #ffffff;
+    --surface: rgba(255, 255, 255, 0.84);
+    --surface-solid: #ffffff;
+    --surface-tint: rgba(250, 250, 248, 0.76);
 
     --ink: #161a2b;
     --ink-2: #525563;
-    --ink-3: #6e717e;
+    --ink-3: #757986;
 
-    --line-1: rgba(22, 26, 43, 0.075);
-    --line-2: rgba(22, 26, 43, 0.11);
-    --line-3: rgba(22, 26, 43, 0.18);
+    --rule: rgba(22, 26, 43, 0.13);
+    --rule-strong: rgba(22, 26, 43, 0.28);
+    --rule-faint: rgba(22, 26, 43, 0.06);
 
     --amber: #f2b33d;
     --amber-on: #e3a429;
-    --amber-soft: #fbe3a6;
+    --amber-soft: rgba(242, 179, 61, 0.16);
     --brand-text: #8a5a08;
-
+    --blue: #2f5d87;
+    --blue-bg: rgba(47, 93, 135, 0.09);
     --ok: #1f9d55;
-    --ok-text: #146c39;
-    --ok-bg: #dcf3e4;
     --inf: #6a3fc0;
-    --unk-text: #1f55b8;
-    --unk-bg: #dde8fb;
-    --bad-text: #b3281d;
-
-    --card-shadow: 0 1px 2px rgba(22, 26, 43, 0.04), 0 0 0 1px var(--line-2);
-    --panel-radius: 16px;
-    --radius: 10px;
+    --bad: #b3281d;
 
     --display: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
     --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --ease: cubic-bezier(0, 0, 0.58, 1);
-    --out: cubic-bezier(0.22, 1, 0.36, 1);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0;
+    width: 100%; height: 100%;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
+    overflow: hidden;
   }
   a { color: inherit; }
 
-  /* Header: ultra-clean, 4 items */
-  .site-header {
-    position: sticky; top: 0; z-index: 40;
-    height: 60px;
-    background: rgba(250, 250, 248, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line-1);
-  }
-  .header-inner {
-    max-width: 980px;
+  /* Full-screen cursor-reactive architectural ASCII field */
+  #ascii-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    margin: 0 auto;
-    padding: 0 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Full-bleed edge-to-edge drafting shell (100vw x 100vh, ZERO outer whitespace) */
+  .shell {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 46px minmax(0, 1fr) 40px;
+    background: transparent;
+  }
+
+  /* -----------------------------------------------------------
+     Row 1: Full-Bleed Engineering Topbar
+     ----------------------------------------------------------- */
+  .topbar {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--rule-strong);
+    background: rgba(250, 250, 248, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .tb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    border-right: 1px solid var(--rule);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .tb-brand img { width: 22px; height: 22px; border-radius: 4px; display: block; }
+  .tb-title { font-family: var(--display); font-size: 17px; font-weight: 500; letter-spacing: 0.01em; }
+  .tb-tag { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.06em; padding-left: 8px; border-left: 1px solid var(--rule); }
+
+  .tb-status {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tb-actions {
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+  .tb-btn {
+    appearance: none;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 0 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .tb-btn:hover { background: var(--bg-2); color: var(--ink); }
+  .tb-btn-amber { background: var(--amber); color: var(--ink); font-weight: 600; border-left-color: var(--amber); }
+  .tb-btn-amber:hover { background: var(--amber-on); color: var(--ink); }
+  .tb-btn-ink { background: var(--ink); color: #fff; font-weight: 500; border-left-color: var(--ink); }
+  .tb-btn-ink:hover { background: #2a2f45; color: #fff; }
+
+  /* -----------------------------------------------------------
+     Row 2: Full-Bleed Split Workspace (Left Telemetry Rail | Right Board)
+     ----------------------------------------------------------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    min-height: 0;
+    height: 100%;
+  }
+
+  /* Left Architectural Telemetry Column */
+  .left-pane {
+    border-right: 1px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: transparent;
+  }
+
+  /* L1: Builder Identity Cell */
+  .id-cell {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.94);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 10px;
   }
-  .brand {
-    display: inline-flex; align-items: center; gap: 9px;
-    text-decoration: none; color: var(--ink);
-  }
-  .brand img { width: 24px; height: 24px; border-radius: 6px; display: block; }
-  .brand-word { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-  .brand-sub { font-size: 13px; color: var(--ink-3); font-weight: 400; }
-
-  .header-right { display: flex; align-items: center; gap: 10px; }
-  .nav-link {
-    font-size: 13.5px; font-weight: 500; color: var(--ink-2);
-    text-decoration: none; padding: 6px 8px; border-radius: 7px;
-    transition: color 120ms var(--ease), background-color 120ms var(--ease);
-  }
-  .nav-link:hover { color: var(--ink); background: var(--bg-2); }
-
-  /* Flat SaveSlot buttons */
-  .btn {
-    appearance: none; border-radius: var(--radius);
-    font-family: var(--sans); font-size: 13.5px; font-weight: 500; line-height: 1;
-    height: 36px; padding: 0 15px; cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    white-space: nowrap; border: 1px solid transparent;
-    transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
-  }
-  .btn-sm { height: 30px; padding: 0 11px; font-size: 12.5px; border-radius: 8px; }
-  .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .btn-ink:hover { background: #2a2f45; border-color: #2a2f45; }
-  .btn-amber { background: var(--amber); color: var(--ink); border-color: var(--amber); font-weight: 600; }
-  .btn-amber:hover { background: var(--amber-on); border-color: var(--amber-on); }
-  .btn-paper { background: var(--card); color: var(--ink); border-color: var(--line-3); }
-  .btn-paper:hover { border-color: rgba(22, 26, 43, 0.34); }
-
-  .brand-link {
-    color: var(--brand-text); font-size: 13.5px; font-weight: 500;
-    text-decoration: underline; text-decoration-color: rgba(138, 90, 8, 0.35);
-    text-underline-offset: 4px; white-space: nowrap;
-  }
-  .brand-link:hover { text-decoration-color: var(--brand-text); }
-
-  /* Main Container: tighter 980px editorial measure */
-  .page {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 44px 24px 72px;
-  }
-
-  /* Hero: 1 headline + 1 short line + 2 buttons */
-  .hero {
-    display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 20px; flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .hero h1 {
-    font-family: var(--display);
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 500; line-height: 1.08; letter-spacing: -0.025em;
-    margin: 0 0 6px; color: var(--ink);
-  }
-  .hero p { margin: 0; font-size: 14.5px; color: var(--ink-3); }
-  .hero-actions { display: flex; align-items: center; gap: 8px; }
-
-  /* Unified Card Surface */
-  .panel {
-    background: var(--card);
-    border-radius: var(--panel-radius);
-    box-shadow: var(--card-shadow);
-    overflow: hidden;
-  }
-
-  /* Personal Standing Panel */
-  .me-bar {
-    padding: 15px 22px;
-    border-bottom: 1px solid var(--line-1);
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 12px;
-  }
-  .me-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .id-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .avatar {
-    position: relative; width: 34px; height: 34px; border-radius: 999px;
-    background: var(--bg-2); color: var(--ink-2);
+    position: relative;
+    width: 34px; height: 34px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 600; flex-shrink: 0; overflow: hidden;
-    box-shadow: inset 0 0 0 1px var(--line-2);
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    flex-shrink: 0; overflow: hidden;
+    border: 1px solid var(--rule-strong);
   }
   .avatar img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0; transition: opacity 180ms ease;
+    opacity: 0; transition: opacity 160ms ease;
   }
   .avatar img.loaded { opacity: 1; }
-  .me-handle { font-size: 15px; font-weight: 600; color: var(--ink); }
-  .me-meta { font-size: 12.5px; color: var(--ink-3); }
+  .id-handle { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .id-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 1px; }
 
-  .pill {
-    display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 500;
-    line-height: 1; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  .tag {
+    display: inline-flex; align-items: center;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; line-height: 1;
+    padding: 3px 6px; border: 1px solid rgba(47, 93, 135, 0.28);
+    background: var(--blue-bg); color: var(--blue);
+    white-space: nowrap;
   }
-  .pill-blue { background: var(--unk-bg); color: var(--unk-text); }
-  .pill-amber { background: var(--amber-soft); color: var(--brand-text); }
-  .me-right { display: flex; align-items: center; gap: 14px; }
+  .tag-amber { border-color: rgba(138, 90, 8, 0.35); background: var(--amber-soft); color: var(--brand-text); }
 
-  /* 4 Clean Metric Columns */
-  .medallions-row {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  .id-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .line-btn {
+    appearance: none;
+    height: 26px; padding: 0 9px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-solid);
+    color: var(--ink);
+    font-family: var(--mono); font-size: 10.5px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .line-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* L2: 2x2 Drafting Medallion Grid (strict 1px internal hairlines) */
+  .med-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.94);
   }
   .med-cell {
-    position: relative; padding: 20px 20px 18px;
-    border-right: 1px solid var(--line-1);
-    cursor: pointer; display: flex; align-items: center; gap: 14px;
-    transition: background-color 120ms var(--ease);
+    position: relative;
+    padding: 16px 14px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background-color 120ms ease;
   }
-  .med-cell:last-child { border-right: 0; }
-  .med-cell:hover { background: #fcfcfa; }
+  .med-cell:nth-child(2n) { border-right: 0; }
+  .med-cell:nth-child(n+3) { border-bottom: 0; }
+  .med-cell:hover { background: rgba(242, 179, 61, 0.06); }
   .med-cell::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.5px;
     background: transparent;
   }
-  .med-cell.active { background: #fdfcf8; }
+  .med-cell.active { background: rgba(242, 179, 61, 0.08); }
   .med-cell.active::before { background: var(--amber); }
 
-  .med-ring { position: relative; width: 54px; height: 54px; flex-shrink: 0; }
+  .med-ring { position: relative; width: 50px; height: 50px; flex-shrink: 0; }
   .med-ring svg { width: 100%; height: 100%; display: block; }
-  .med-ring-num {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-family: var(--display); font-size: 18px; font-weight: 500; color: var(--ink);
+  .med-rank {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 17px; font-weight: 500; color: var(--ink);
   }
-  .med-val { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .med-label { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .med-val { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .med-lbl { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
 
-  /* 52-Week Activity Pulse */
-  .pulse-strip {
-    background: var(--bg);
-    border-top: 1px solid var(--line-1);
-    padding: 14px 22px;
-    display: grid; grid-template-columns: 165px minmax(0, 1fr);
-    gap: 20px; align-items: center;
+  /* L3: 52-Week Drafting Pulse Band */
+  .pulse-cell {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.94);
   }
-  .pulse-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-  .pulse-meta { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
-  .pulse-bars { display: grid; grid-template-columns: repeat(53, 1fr); gap: 3px; align-items: end; height: 30px; }
-  .pulse-col { border-radius: 2px; min-height: 3px; }
-  .pulse-months { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-3); margin-top: 4px; }
-
-  /* Section 2: Compact Board Toolbar + 4-Col Table */
-  .section { margin-top: 44px; }
-  .board-toolbar {
+  .pulse-head {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; flex-wrap: wrap;
-    margin-bottom: 14px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+    margin-bottom: 10px;
   }
-  .pill-rail-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-  .pill-rail {
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 3px; background: var(--card);
-    border: 1px solid var(--line-2); border-radius: 11px;
+  .pulse-head strong { color: var(--ink); font-weight: 600; letter-spacing: 0.03em; }
+  .pulse-bars {
+    display: grid; grid-template-columns: repeat(53, 1fr);
+    gap: 2px; align-items: end; height: 34px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--rule);
   }
-  .pill-tab {
-    appearance: none; border: 0; background: transparent;
-    color: var(--ink-2); font-family: var(--sans); font-size: 13px; font-weight: 500;
-    padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap;
-    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  .pulse-col { min-height: 2px; }
+  .pulse-axis {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 9.5px; color: var(--ink-3);
+    margin-top: 4px;
   }
-  .pill-tab:hover { color: var(--ink); background: var(--soft); }
-  .pill-tab.active { background: var(--ink); color: #fff; }
 
-  .board-count { font-size: 13px; color: var(--ink-3); }
+  /* L4: Open Interactive ASCII Drafting Field Viewport (transparent so ASCII canvas shines through!) */
+  .ascii-stage {
+    flex: 1;
+    position: relative;
+    min-height: 120px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: transparent;
+    overflow: hidden;
+  }
+  .ascii-stage::before, .ascii-stage::after {
+    content: "+";
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--rule-strong);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .ascii-stage::before { top: 8px; right: 10px; }
+  .ascii-stage::after { bottom: 8px; left: 10px; }
+
+  .ascii-meta-top {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ascii-meta-bot {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* -----------------------------------------------------------
+     Right Structural Pane: 工线 Hairline Tabs + Full-Bleed Table
+     ----------------------------------------------------------- */
+  .right-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: transparent;
+  }
+
+  /* Engineering Hairline Tab Rail */
+  .tab-rail {
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--rule-strong);
+    background: rgba(250, 250, 248, 0.9);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    position: relative;
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    padding: 0 18px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .tab-btn:hover { color: var(--ink); background: rgba(22, 26, 43, 0.03); }
+  .tab-btn::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transition: transform 200ms var(--ease);
+  }
+  .tab-btn.active { color: var(--ink); font-weight: 600; background: var(--surface-solid); }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-idx { font-size: 9.5px; opacity: 0.6; }
+  .tab-btn.active .tab-idx { color: var(--brand-text); opacity: 1; }
+
+  .tab-rail-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  /* Full-Bleed Table Container */
+  .table-scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
 
   .lb-head {
-    display: grid; grid-template-columns: 54px minmax(0, 1fr) 150px 68px;
-    gap: 12px; padding: 10px 22px;
-    background: var(--bg); border-bottom: 1px solid var(--line-1);
-    font-size: 12px; font-weight: 500; color: var(--ink-3);
+    position: sticky; top: 0; z-index: 5;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 0.85fr) 168px 78px;
+    gap: 12px;
+    padding: 9px 22px;
+    background: rgba(250, 250, 248, 0.94);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
   }
-  .lb-head span:nth-child(3), .lb-head span:nth-child(4) { text-align: right; }
+  .lb-head span:nth-child(4), .lb-head span:nth-child(5) { text-align: right; }
 
   .lb-row {
-    display: grid; grid-template-columns: 54px minmax(0, 1fr) 150px 68px;
-    gap: 12px; align-items: center;
-    padding: 14px 22px;
-    border-bottom: 1px solid var(--line-1);
-    transition: background-color 120ms var(--ease);
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 0.85fr) 168px 78px;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.93);
+    transition: background-color 120ms ease;
   }
-  .lb-row:last-child { border-bottom: 0; }
-  .lb-row:hover { background: #fcfcfa; }
-  .lb-row.is-me { background: #fdfaf0; }
+  .lb-row:hover { background: #ffffff; }
+  .lb-row.is-me { background: rgba(253, 248, 232, 0.95); }
 
-  .rank-cell { font-family: var(--display); font-size: 19px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .rank-cell.r1 { color: var(--brand-text); }
+  .rank-cell { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .rank-cell.r1 { color: var(--brand-text); font-size: 15px; }
   .rank-cell.r2 { color: var(--ink); }
 
   .builder-cell { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .builder-info { min-width: 0; }
   .builder-line1 { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .builder-handle { font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .builder-handle { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .builder-handle:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .builder-desc { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .builder-desc { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .stack-cell { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); min-width: 0; }
+  .stack-sub { font-size: 10.5px; color: var(--ink-3); margin-top: 1px; }
 
   .metric-cell { text-align: right; font-variant-numeric: tabular-nums; }
-  .metric-val { font-size: 15.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
-  .metric-unit { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
-  .metric-sub { font-size: 11.5px; color: var(--ink-3); }
+  .metric-val { font-family: var(--mono); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+  .metric-unit { font-size: 11px; font-weight: 400; color: var(--ink-3); margin-left: 3px; }
+  .metric-sub { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
 
   .action-cell { display: flex; justify-content: flex-end; }
-  .pk-pill {
-    appearance: none; height: 28px; padding: 0 12px; border-radius: 7px;
-    border: 1px solid var(--line-3); background: var(--card); color: var(--ink);
-    font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer;
-    transition: background-color 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease);
+  .pk-btn {
+    appearance: none;
+    height: 27px; padding: 0 12px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-solid);
+    color: var(--ink);
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
-  .pk-pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pk-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-  .open-slot-bar {
-    padding: 13px 22px; background: var(--bg);
-    border-top: 1px solid var(--line-1);
+  .open-slot-row {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; font-size: 13px; color: var(--ink-3);
+    padding: 13px 22px;
+    border-bottom: 1px dashed var(--rule-strong);
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+    background: rgba(250, 250, 248, 0.52);
+  }
+  .open-slot-row a { color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Open drafting void beneath table rows lets the interactive ASCII field show through cleanly */
+  .board-void {
+    flex: 1;
+    min-height: 60px;
+    background: transparent;
   }
 
-  .sticky-me {
-    position: sticky; bottom: 14px; z-index: 25;
-    margin-top: 12px; padding: 11px 16px; border-radius: 12px;
-    background: #ffffff; border: 1.5px solid var(--ink);
-    box-shadow: 0 10px 28px rgba(22, 26, 43, 0.14);
-    display: none; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 10px;
-  }
-
-  /* Section 3: Compact Builder Notes (zero chip spam!) */
-  .subhead-row {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 12px; margin-bottom: 14px;
-  }
-  .subhead-row h2 {
-    font-family: var(--display); font-size: 24px; font-weight: 500;
-    letter-spacing: -0.02em; margin: 0; color: var(--ink);
-  }
-  .notes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
-  .notes-list.single { grid-template-columns: minmax(0, 1fr); }
-  .note-card {
-    background: var(--card); border-radius: var(--panel-radius); box-shadow: var(--card-shadow);
-    padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .note-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .note-author { display: flex; align-items: center; gap: 9px; }
-  .note-text { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
-
-  /* Section 4: Single-band SaveSlot Install Strip (no 3-column essay!) */
-  .install-strip {
-    margin-top: 44px;
-    border-radius: 18px;
-    border: 1px solid var(--line-1);
-    background: linear-gradient(108deg, #f9f3e4 0%, #fafaf8 52%, #f1f5fb 100%);
-    padding: 18px 20px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.75fr);
-    gap: 14px;
+  /* Docked personal row when #me= imported */
+  .dock-me {
+    flex-shrink: 0;
+    border-top: 1.5px solid var(--ink);
+    background: #ffffff;
+    padding: 10px 22px;
+    display: none;
     align-items: center;
-  }
-  .install-box {
-    background: #fff; border-radius: 11px; box-shadow: var(--card-shadow);
-    padding: 9px 10px 9px 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .install-cmd {
-    font-family: var(--mono); font-size: 11.2px; color: var(--ink);
-    overflow-x: auto; white-space: nowrap; min-width: 0;
-  }
-  .install-prompt {
-    background: #fff; border-radius: 11px; box-shadow: var(--card-shadow);
-    padding: 11px 14px; font-size: 12.5px; color: var(--ink-2);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .install-prompt strong { color: var(--ink); font-weight: 600; }
-
-  /* Footer */
-  .site-footer {
-    max-width: 980px; margin: 0 auto; padding: 20px 24px 36px;
-    border-top: 1px solid var(--line-1);
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.5px; color: var(--ink-3); gap: 12px; flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  /* Modals */
+  /* -----------------------------------------------------------
+     Row 3: Full-Width CAD Install & Telemetry Footer Bar
+     ----------------------------------------------------------- */
+  .cad-footer {
+    border-top: 1px solid var(--rule-strong);
+    background: rgba(250, 250, 248, 0.94);
+    display: flex;
+    align-items: stretch;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .cad-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-right: 1px solid var(--rule);
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .cad-cell:last-child { border-right: 0; }
+  .cad-cmd-cell { flex: 1; overflow: hidden; }
+  .cad-cmd { overflow-x: auto; white-space: nowrap; color: var(--ink); }
+  .cad-k { color: var(--ink-3); font-size: 10px; letter-spacing: 0.05em; }
+
+  /* -----------------------------------------------------------
+     Modals (Architectural crisp borders, dark scrim)
+     ----------------------------------------------------------- */
   .modal-scrim {
     position: fixed; inset: 0; z-index: 80;
-    background: rgba(22, 26, 43, 0.42);
+    background: rgba(22, 26, 43, 0.44);
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-scrim.open { display: flex; }
   .modal-box {
-    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
-    background: var(--card); border-radius: 16px;
-    box-shadow: 0 24px 64px rgba(22, 26, 43, 0.22), 0 0 0 1px var(--line-2);
-    padding: 20px 22px;
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    background: #ffffff; border: 1px solid var(--ink);
+    box-shadow: 0 20px 56px rgba(22, 26, 43, 0.24);
+    padding: 18px 20px;
   }
   .modal-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding-bottom: 12px; border-bottom: 1px solid var(--line-1); margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 14px;
   }
-  .modal-head h3 { font-family: var(--display); font-size: 21px; font-weight: 500; margin: 0; }
+  .modal-head h3 { font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.04em; margin: 0; }
   .modal-close {
-    appearance: none; width: 28px; height: 28px; border-radius: 7px;
-    border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2);
-    cursor: pointer; font-size: 15px;
+    appearance: none; width: 26px; height: 26px;
+    border: 1px solid var(--rule-strong); background: #fff; color: var(--ink);
+    cursor: pointer; font-family: var(--mono); font-size: 14px;
   }
-  .modal-close:hover { background: var(--soft); color: var(--ink); }
+  .modal-close:hover { background: var(--ink); color: #fff; }
 
   .pk-arena {
     display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
-    padding: 14px; border-radius: 12px; background: var(--bg);
-    border: 1px solid var(--line-1); margin-bottom: 14px;
+    padding: 14px; border: 1px solid var(--rule); background: var(--bg); margin-bottom: 14px;
   }
-  .pk-side { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+  .pk-side { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .pk-score {
     font-family: var(--display); font-size: 26px; font-weight: 500;
-    background: var(--card); border: 1px solid var(--line-2);
-    border-radius: 999px; padding: 3px 14px; font-variant-numeric: tabular-nums;
+    padding: 2px 14px; border: 1px solid var(--rule-strong); background: #fff;
+    font-variant-numeric: tabular-nums;
   }
-  .pk-rows { display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
-  .pk-metric-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-  .pk-metric-head .win { color: var(--brand-text); font-weight: 600; }
-  .pk-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; height: 6px; }
-  .pk-half { background: var(--bg-2); border-radius: 999px; overflow: hidden; display: flex; }
+  .pk-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .pk-metric-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); margin-bottom: 4px; }
+  .pk-metric-head .win { color: var(--brand-text); font-weight: 700; }
+  .pk-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 5px; }
+  .pk-half { background: var(--bg-2); overflow: hidden; display: flex; }
   .pk-half.left { justify-content: flex-end; }
-  .pk-fill { height: 100%; border-radius: 999px; transition: width 380ms var(--out); }
-  .pk-verdict { font-size: 13px; color: var(--ink-2); background: var(--soft); border-radius: 9px; padding: 9px 12px; margin-bottom: 14px; }
+  .pk-fill { height: 100%; transition: width 360ms var(--ease); }
+  .pk-verdict { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); padding: 8px 10px; border: 1px solid var(--rule); background: var(--bg); margin-bottom: 14px; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
   textarea.receipt-input {
-    width: 100%; min-height: 150px; border-radius: 10px; border: 1px solid var(--line-3);
-    background: var(--bg); padding: 11px 13px; font-family: var(--mono); font-size: 12px;
+    width: 100%; min-height: 150px; border: 1px solid var(--rule-strong);
+    background: var(--bg); padding: 10px 12px; font-family: var(--mono); font-size: 11.5px;
     color: var(--ink); resize: vertical; margin-bottom: 8px; outline: none;
   }
   textarea.receipt-input:focus { border-color: var(--ink); background: #fff; }
 
-  @media (max-width: 860px) {
-    .medallions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .med-cell:nth-child(2) { border-right: 0; }
-    .med-cell:nth-child(1), .med-cell:nth-child(2) { border-bottom: 1px solid var(--line-1); }
-    .pulse-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .install-strip { grid-template-columns: minmax(0, 1fr); }
-    .notes-list { grid-template-columns: minmax(0, 1fr); }
+  /* -----------------------------------------------------------
+     Responsive Mobile (edge-to-edge, 0px overflow)
+     ----------------------------------------------------------- */
+  @media (max-width: 960px) {
+    html, body { overflow-x: hidden; overflow-y: auto; height: auto; }
+    .shell { width: 100%; max-width: 100vw; height: auto; min-height: 100vh; grid-template-rows: 46px auto auto; overflow-x: clip; }
+    .topbar, .workspace, .left-pane, .right-pane, .cad-footer { max-width: 100%; min-width: 0; }
+    .tb-status, .hide-md { display: none; }
+    .tb-brand { flex: 1; min-width: 0; border-right: 0; }
+    .workspace { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .left-pane { border-right: 0; border-bottom: 1px solid var(--rule-strong); }
+    .ascii-stage { min-height: 82px; padding: 10px 14px; }
+    .table-scroll { overflow-y: visible; min-width: 0; max-width: 100%; }
+    .board-void { display: none; }
+    .lb-head, .lb-row { grid-template-columns: 44px minmax(0, 1fr) 118px 56px; padding-left: 14px; padding-right: 14px; }
+    .cad-footer { flex-direction: column; width: 100%; }
+    .cad-cell { border-right: 0; border-bottom: 1px solid var(--rule); padding: 9px 12px; max-width: 100%; overflow: hidden; }
+    .cad-cmd-cell { width: 100%; }
+    .cad-cmd { flex: 1; min-width: 0; overflow-x: auto; font-size: 10.5px; }
+    .cad-cell:last-child { border-bottom: 0; }
   }
 
   @media (max-width: 600px) {
-    .site-header { height: 54px; }
-    .header-inner { padding: 0 14px; }
-    .brand-sub, .hide-xs { display: none; }
-    .page { padding: 26px 14px 56px; }
-    .hero { margin-bottom: 18px; }
-    .hero h1 { font-size: 30px; }
-    .me-bar { padding: 13px 15px; }
-    .med-cell { padding: 13px 12px; gap: 10px; }
-    .med-ring { width: 44px; height: 44px; }
-    .med-ring-num { font-size: 15px; }
-    .med-val { font-size: 16px; }
-    .pulse-strip { padding: 12px 15px; }
-    .section { margin-top: 32px; }
-    .lb-head, .lb-row { grid-template-columns: 28px minmax(0, 1fr) 86px 46px; gap: 7px; padding: 12px 13px; }
-    .lb-row .avatar { width: 28px !important; height: 28px !important; font-size: 11px; }
-    .builder-cell { gap: 8px; }
-    .builder-handle { font-size: 13.5px; }
-    .builder-desc { font-size: 11.5px; }
-    .rank-cell { font-size: 15px; }
-    .metric-val { font-size: 13.5px; }
-    .pk-pill { padding: 0 8px; height: 26px; font-size: 11.5px; }
-    .open-slot-bar { padding: 11px 13px; font-size: 12px; }
-    .install-strip { padding: 14px; margin-top: 32px; }
-    .install-box { flex-direction: column; align-items: stretch; }
+    .tb-tag, .hide-xs { display: none; }
+    .tb-brand { padding: 0 10px; gap: 7px; }
+    .tb-title { font-size: 15px; }
+    .tb-btn { padding: 0 9px; font-size: 10.5px; }
+    .id-cell, .pulse-cell, .open-slot-row { padding-left: 12px; padding-right: 12px; }
+    .med-cell { padding: 12px 10px; gap: 8px; }
+    .med-ring { width: 42px; height: 42px; }
+    .med-rank { font-size: 14px; }
+    .med-val { font-size: 14px; }
+    .tab-btn { padding: 0 11px; font-size: 11px; }
+    .tab-rail-right { display: none; }
+    .lb-head, .lb-row { grid-template-columns: 28px minmax(0, 1fr) 82px 42px; gap: 6px; padding: 11px 12px; }
+    .lb-row .avatar { width: 26px !important; height: 26px !important; font-size: 10.5px; }
+    .builder-cell { gap: 7px; }
+    .builder-handle { font-size: 13px; }
+    .rank-cell { font-size: 12.5px; }
+    .metric-val { font-size: 13px; }
+    .pk-btn { padding: 0 7px; height: 25px; font-size: 10.5px; }
+    .dock-me { padding: 9px 12px; }
   }
 </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./">
+  <canvas id="ascii-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <!-- Row 1: Full-Bleed Engineering Topbar -->
+    <header class="topbar">
+      <a class="tb-brand" href="./">
         <img src="./assets/icon.svg" alt="年轮" />
-        <span class="brand-word">年轮</span>
-        <span class="brand-sub">Annual Rings</span>
+        <span class="tb-title">年轮 · 2026</span>
+        <span class="tb-tag">LEADERBOARD</span>
       </a>
-      <div class="header-right">
-        <a class="nav-link hide-xs" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">年报示例 ↗</a>
-        <a class="nav-link hide-xs" href="https://github.com/moolukk/annual-rings" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ink btn-sm" id="btn-top-submit" href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">提交上榜</a>
+      <div class="tb-status" id="tb-status">100% LOCAL · ZERO UPLOAD · 1 BUILDER</div>
+      <div class="tb-actions">
+        <button class="tb-btn tb-btn-amber" id="btn-hero-import" type="button">导入凭据</button>
+        <button class="tb-btn" id="btn-start-pk" type="button">1v1 PK</button>
+        <a class="tb-btn hide-xs" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">年报 ↗</a>
+        <a class="tb-btn hide-xs" href="https://github.com/moolukk/annual-rings" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="tb-btn tb-btn-ink" id="btn-top-submit" href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">上榜 ↗</a>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="page">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <h1>2026 年轮榜</h1>
-        <p>100% 本地扫描 · 零上传社区榜</p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-amber" id="btn-hero-import" type="button">导入凭据</button>
-        <button class="btn btn-paper" id="btn-start-pk" type="button">1v1 PK</button>
-      </div>
-    </section>
-
-    <!-- Personal Standing Panel -->
-    <section class="panel" aria-label="排名概览">
-      <div class="me-bar">
-        <div class="me-left">
-          <span class="avatar" id="me-avatar">M</span>
-          <div style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              <span class="me-handle" id="me-handle">@moolukk</span>
-              <span class="pill pill-blue" id="me-mbti">INTJ</span>
-              <span class="pill pill-amber" id="me-preview-pill" style="display:none;">本地预览</span>
+    <!-- Row 2: Full-Bleed Split Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Identity + 2x2 Rings + 52w Pulse + Live ASCII Window -->
+      <aside class="left-pane">
+        <div class="id-cell">
+          <div class="id-left">
+            <span class="avatar" id="me-avatar">M</span>
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="id-handle" id="me-handle">@moolukk</span>
+                <span class="tag" id="me-mbti">INTJ</span>
+                <span class="tag tag-amber" id="me-preview-pill" style="display:none;">PREVIEW</span>
+              </div>
+              <div class="id-meta" id="me-span">Codex · 20 models</div>
             </div>
-            <div class="me-meta" id="me-span">Codex · 20 模型</div>
+          </div>
+          <div class="id-links">
+            <a class="line-btn" id="me-public-link" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">年报 ↗</a>
+            <button class="line-btn" id="btn-export-rank-png" type="button">海报</button>
           </div>
         </div>
-        <div class="me-right">
-          <a class="brand-link" id="me-public-link" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">看年报 ↗</a>
-          <button class="btn btn-paper btn-sm" id="btn-export-rank-png" type="button">存海报</button>
-        </div>
-      </div>
 
-      <div class="medallions-row" id="medallions-grid"></div>
+        <div class="med-grid" id="medallions-grid"></div>
 
-      <div class="pulse-strip">
-        <div>
-          <div class="pulse-title">全年脉络</div>
-          <div class="pulse-meta" id="mh-meta">峰值 08-24 · 210 轮</div>
-        </div>
-        <div>
+        <div class="pulse-cell">
+          <div class="pulse-head">
+            <strong>全年脉络</strong>
+            <span id="mh-meta">PEAK 08-24 · 210</span>
+          </div>
           <div class="pulse-bars" id="mh-bars"></div>
-          <div class="pulse-months"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div>
+          <div class="pulse-axis"><span>01</span><span>04</span><span>07</span><span>10</span><span>12</span></div>
         </div>
-      </div>
-    </section>
 
-    <!-- Multi-Board Rankings -->
-    <section class="section" id="boards">
-      <div class="board-toolbar">
-        <div class="pill-rail-wrap">
-          <div class="pill-rail" id="board-tabs" role="tablist"></div>
+        <div class="ascii-stage" aria-hidden="true">
+          <div class="ascii-meta-top">
+            <span>ASCII FIELD · 1:365</span>
+            <span id="ascii-coords">X:000 Y:000</span>
+          </div>
+          <div class="ascii-meta-bot">
+            <span>HOVER / CLICK RIPPLE</span>
+            <span id="ascii-span">2026-04-09..12-16</span>
+          </div>
         </div>
-        <span class="board-count" id="cta-headline">1 位 Builder</span>
-      </div>
+      </aside>
 
-      <div class="panel">
-        <div class="lb-head">
-          <span>#</span>
-          <span>Builder</span>
-          <span id="col-metric-head">算力</span>
-          <span>对战</span>
+      <!-- Right Column: 工线 Tabs + Full-Bleed Table -->
+      <section class="right-pane">
+        <nav class="tab-rail" id="board-tabs" role="tablist"></nav>
+
+        <div class="table-scroll">
+          <div class="lb-head">
+            <span>RANK</span>
+            <span>BUILDER</span>
+            <span class="hide-md">STACK</span>
+            <span id="col-metric-head">TOKENS</span>
+            <span>1v1</span>
+          </div>
+          <div id="lb-list"></div>
+          <div class="open-slot-row" id="open-slot-bar"></div>
+          <div class="board-void" aria-hidden="true"></div>
         </div>
-        <div id="lb-list"></div>
-        <div class="open-slot-bar" id="open-slot-bar"></div>
+
+        <div class="dock-me" id="sticky-me"></div>
+      </section>
+    </main>
+
+    <!-- Row 3: Full-Width CAD Install Footer -->
+    <footer class="cad-footer">
+      <div class="cad-cell cad-cmd-cell">
+        <span class="cad-k">INSTALL</span>
+        <code class="cad-cmd" id="install-cmd">git clone https://github.com/moolukk/annual-rings.git ~/.agents/skills/annual-rings</code>
+        <button class="line-btn" id="btn-copy-install" type="button">复制</button>
       </div>
-
-      <div class="sticky-me" id="sticky-me"></div>
-    </section>
-
-    <!-- Builder Notes -->
-    <section class="section" id="notes">
-      <div class="subhead-row">
-        <h2>年度摘记</h2>
-        <a class="brand-link" href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">写一条 ↗</a>
+      <div class="cad-cell hide-xs">
+        <span class="cad-k">PROMPT</span>
+        <span>用 annual-rings 生成 2026 年终总结</span>
       </div>
-      <div class="notes-list" id="community-feed"></div>
-    </section>
-
-    <!-- Single-Band Install Strip -->
-    <section class="install-strip" id="join" aria-label="本地生成">
-      <div class="install-box">
-        <code class="install-cmd" id="install-cmd">git clone https://github.com/moolukk/annual-rings.git ~/.agents/skills/annual-rings</code>
-        <button class="btn btn-ink btn-sm" id="btn-copy-install" type="button">复制</button>
+      <div class="cad-cell hide-md">
+        <span class="cad-k">BOUNDARY</span>
+        <span>100% LOCAL · MIT</span>
       </div>
-      <div class="install-prompt">对 Agent 说：<strong>用 annual-rings 生成年报</strong></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>Annual Rings · 100% Local · Zero Upload</span>
-    <span>
-      <a class="brand-link" href="https://github.com/moolukk/annual-rings" target="_blank" rel="noopener">GitHub</a>
-      &nbsp;·&nbsp;
-      <a class="brand-link" href="./demo/moolukk-2026.html" target="_blank" rel="noopener">Demo</a>
-    </span>
-  </footer>
+    </footer>
+  </div>
 
   <!-- 1v1 PK Modal -->
   <div class="modal-scrim" id="pk-modal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>1v1 PK</h3>
+        <h3>1v1 BUILDER PK</h3>
         <button class="modal-close" id="close-pk" type="button" aria-label="关闭">×</button>
       </div>
       <div class="pk-arena" id="pk-versus"></div>
       <div class="pk-rows" id="pk-bars"></div>
       <div class="pk-verdict" id="pk-verdict"></div>
       <div class="modal-actions">
-        <button class="btn btn-paper btn-sm" id="btn-pk-swap" type="button">换对手</button>
-        <button class="btn btn-paper btn-sm" id="btn-pk-share-x" type="button">发 X ↗</button>
-        <button class="btn btn-ink btn-sm" id="btn-pk-png" type="button">存战报 PNG</button>
+        <button class="line-btn" id="btn-pk-swap" type="button">换对手</button>
+        <button class="line-btn" id="btn-pk-share-x" type="button">发 X ↗</button>
+        <button class="line-btn" style="background:var(--ink);color:#fff;border-color:var(--ink);" id="btn-pk-png" type="button">保存战报 PNG</button>
       </div>
     </div>
   </div>
 
-  <!-- Import Modal -->
+  <!-- Import Local Receipt Modal -->
   <div class="modal-scrim" id="import-modal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>导入本地凭据</h3>
+        <h3>IMPORT RECEIPT · ZERO UPLOAD</h3>
         <button class="modal-close" id="close-import" type="button" aria-label="关闭">×</button>
       </div>
-      <p style="font-size:13px;color:var(--ink-3);margin:0 0 10px;">
-        粘贴年报末页「复制榜单凭据」JSON，仅在当前浏览器内存测算排名，不上传。
-      </p>
-      <textarea class="receipt-input" id="receipt-textarea" placeholder='{"schema":"annual-rings-leaderboard-v1", ...}'></textarea>
-      <div id="import-err" style="font-size:12px;color:var(--bad-text);min-height:16px;margin-bottom:8px;"></div>
+      <textarea class="receipt-input" id="receipt-textarea" placeholder='粘贴年报末页「复制榜单凭据」JSON，仅在当前浏览器测算排名'></textarea>
+      <div id="import-err" style="font-family:var(--mono);font-size:11px;color:var(--bad);min-height:16px;margin-bottom:8px;"></div>
       <div class="modal-actions">
-        <button class="btn btn-paper btn-sm" id="btn-load-demo-challenger" type="button">示例数据</button>
-        <button class="btn btn-ink btn-sm" id="btn-apply-import" type="button">开始测算</button>
+        <button class="line-btn" id="btn-load-demo-challenger" type="button">示例数据</button>
+        <button class="line-btn" style="background:var(--ink);color:#fff;border-color:var(--ink);" id="btn-apply-import" type="button">开始测算</button>
       </div>
     </div>
   </div>
@@ -630,20 +776,19 @@
           monthly_msgs: [0, 0, 0, 1560, 1115, 1315, 2361, 3129, 1937, 1383, 1555, 1925],
           weekly_52: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,453,471,530,219,379,314,149,431,250,275,271,298,314,436,661,644,537,551,893,908,737,424,433,427,412,119,530,347,280,270,145,532,386,655,740,859,0,0,0],
           public_url: "./demo/moolukk-2026.html",
-          note: "从 4 月敲到今天，226 天在线、最长连击 38 天，调遣过 20 个前沿模型。",
           submitted_at: "2026-12-17"
         }
       ]
     };
 
     const BOARDS = [
-      { id: "tokens_yi", label: "算力", col: "Token", unit: "亿", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => `$${fmtNum(e.est_api_usd)}` },
-      { id: "est_api_usd", label: "估值", col: "API 估值", unit: "USD", fmt: (v) => `$${fmtNum(v)}`, sub: (e) => `${e.tokens_yi} 亿` },
-      { id: "active_days", label: "活跃", col: "活跃", unit: "天", fmt: (v) => String(v || 0), sub: (e) => `${fmtNum(e.exchanges)} 轮` },
-      { id: "longest_streak", label: "连击", col: "连击", unit: "天", fmt: (v) => String(v || 0), sub: (e) => `${e.active_days} 天在线` },
-      { id: "leverage_ratio", label: "杠杆", col: "杠杆", unit: "×", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => e.leverage_level || "L4" },
-      { id: "models_used", label: "模型", col: "模型", unit: "个", fmt: (v) => String(v || 0), sub: (e) => e.primary_agent },
-      { id: "late_night_msgs", label: "深夜", col: "00–05", unit: "轮", fmt: (v) => fmtNum(v || 0), sub: (e) => `${e.active_days} 天` },
+      { id: "tokens_yi", idx: "01", label: "算力", col: "TOKENS", unit: "亿", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => `$${fmtNum(e.est_api_usd)}` },
+      { id: "est_api_usd", idx: "02", label: "估值", col: "API USD", unit: "USD", fmt: (v) => `$${fmtNum(v)}`, sub: (e) => `${e.tokens_yi} 亿` },
+      { id: "active_days", idx: "03", label: "活跃", col: "DAYS", unit: "天", fmt: (v) => String(v || 0), sub: (e) => `${fmtNum(e.exchanges)} 轮` },
+      { id: "longest_streak", idx: "04", label: "连击", col: "STREAK", unit: "天", fmt: (v) => String(v || 0), sub: (e) => `${e.active_days}d` },
+      { id: "leverage_ratio", idx: "05", label: "杠杆", col: "LEVERAGE", unit: "×", fmt: (v) => Number(v || 0).toFixed(1), sub: (e) => e.leverage_level || "L4" },
+      { id: "models_used", idx: "06", label: "模型", col: "MODELS", unit: "个", fmt: (v) => String(v || 0), sub: (e) => e.primary_agent },
+      { id: "late_night_msgs", idx: "07", label: "深夜", col: "00-05", unit: "轮", fmt: (v) => fmtNum(v || 0), sub: (e) => `${e.active_days}d` },
     ];
 
     const fmtNum = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : String(n ?? "--"));
@@ -709,12 +854,6 @@
       return exists ? base : [...base, Object.assign({ _isPreview: true }, localMe)];
     }
 
-    function formatRankTag(rk) {
-      if (rk.total <= 1) return "";
-      if (rk.total <= 3) return `${rk.rank} / ${rk.total}`;
-      return `前 ${rk.topPct}%`;
-    }
-
     function rankOf(entry, field) {
       const pool = getCombinedPool().slice().sort((a, b) => (b[field] || 0) - (a[field] || 0));
       const idx = pool.findIndex((x) => x.handle.toLowerCase() === entry.handle.toLowerCase());
@@ -734,56 +873,58 @@
         late_night_msgs: entry.late_night_msgs, peak_day_msgs: entry.peak_day_msgs || 0,
         peak_day_date: entry.peak_day_date || "", primary_agent: entry.primary_agent,
         span: entry.span || "", monthly_msgs: entry.monthly_msgs || [],
-        weekly_52: entry.weekly_52 || [], public_url: entry.public_url || "", note: entry.note || "",
+        weekly_52: entry.weekly_52 || [], public_url: entry.public_url || "",
       };
       const title = encodeURIComponent(`[2026 榜单] @${clean.handle} · ${clean.mbti_code} · ${clean.tokens_yi}亿`);
       const body = encodeURIComponent("```json\n" + JSON.stringify(clean, null, 2) + "\n```");
       return `https://github.com/${REPO}/issues/new?labels=leaderboard&title=${title}&body=${body}`;
     }
 
-    function renderMeDashboard() {
+    function renderLeftPane() {
       const pool = getCombinedPool();
       const focus = localMe || pool[0];
       if (!focus) return;
 
       const isOfficial = (boardData.entries || []).some((x) => x.handle.toLowerCase() === focus.handle.toLowerCase());
-      document.getElementById("me-avatar").outerHTML = avatarHtml(focus, 36, "me-avatar");
+      document.getElementById("me-avatar").outerHTML = avatarHtml(focus, 34, "me-avatar");
       document.getElementById("me-handle").textContent = `@${focus.handle}`;
       document.getElementById("me-mbti").textContent = focus.mbti_code;
       document.getElementById("me-preview-pill").style.display = isOfficial ? "none" : "inline-flex";
-      document.getElementById("me-span").textContent = `${focus.primary_agent} · ${focus.models_used || "--"} 模型`;
+      document.getElementById("me-span").textContent = `${focus.primary_agent} · ${focus.models_used || "--"} models`;
+      document.getElementById("ascii-span").textContent = focus.span || "2026";
+      document.getElementById("tb-status").textContent = `100% LOCAL · ZERO UPLOAD · ${pool.length} BUILDER${pool.length > 1 ? "S" : ""}`;
 
       const pubBtn = document.getElementById("me-public-link");
-      pubBtn.style.display = focus.public_url ? "inline" : "none";
+      pubBtn.style.display = focus.public_url ? "inline-flex" : "none";
       if (focus.public_url) pubBtn.href = focus.public_url;
 
       const medSpecs = [
-        { board: "tokens_yi", title: "算力", val: `${focus.tokens_yi} 亿`, color: "#161a2b" },
-        { board: "active_days", title: "活跃", val: `${focus.active_days} 天`, color: "#1f9d55" },
-        { board: "longest_streak", title: "连击", val: `${focus.longest_streak} 天`, color: "#f2b33d" },
+        { board: "tokens_yi", title: "算力", val: `${focus.tokens_yi}亿`, color: "#161a2b" },
+        { board: "active_days", title: "活跃", val: `${focus.active_days}d`, color: "#1f9d55" },
+        { board: "longest_streak", title: "连击", val: `${focus.longest_streak}d`, color: "#f2b33d" },
         { board: "leverage_ratio", title: "杠杆", val: `${focus.leverage_ratio}×`, color: "#6a3fc0" },
       ];
       const mg = document.getElementById("medallions-grid");
       mg.innerHTML = "";
       medSpecs.forEach((m) => {
         const rk = rankOf(focus, m.board);
-        const r = 22, circ = 2 * Math.PI * r;
+        const r = 20, circ = 2 * Math.PI * r;
         const fillFrac = Math.max(0.18, 1 - (rk.rank - 1) / Math.max(1, rk.total));
-        const tag = formatRankTag(rk);
         const div = document.createElement("div");
         div.className = "med-cell" + (activeBoardId === m.board ? " active" : "");
         div.innerHTML = `
           <div class="med-ring">
-            <svg viewBox="0 0 54 54">
-              <circle cx="27" cy="27" r="${r}" fill="none" stroke="rgba(22,26,43,0.08)" stroke-width="2.6"/>
-              <circle cx="27" cy="27" r="${r}" fill="none" stroke="${m.color}" stroke-width="2.6" stroke-linecap="round"
-                      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - fillFrac)).toFixed(1)}" transform="rotate(-90 27 27)"/>
+            <svg viewBox="0 0 50 50">
+              <circle cx="25" cy="25" r="23.5" fill="none" stroke="rgba(22,26,43,0.1)" stroke-width="0.7" stroke-dasharray="2 3"/>
+              <circle cx="25" cy="25" r="${r}" fill="none" stroke="rgba(22,26,43,0.08)" stroke-width="2.4"/>
+              <circle cx="25" cy="25" r="${r}" fill="none" stroke="${m.color}" stroke-width="2.4" stroke-linecap="butt"
+                      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - fillFrac)).toFixed(1)}" transform="rotate(-90 25 25)"/>
             </svg>
-            <div class="med-ring-num">#${rk.rank}</div>
+            <div class="med-rank">#${rk.rank}</div>
           </div>
           <div>
             <div class="med-val">${m.val}</div>
-            <div class="med-label">${m.title}${tag ? ` · ${tag}` : ""}</div>
+            <div class="med-lbl">${m.title}${rk.total >= 4 ? ` · TOP ${rk.topPct}%` : ""}</div>
           </div>`;
         div.addEventListener("click", () => { activeBoardId = m.board; renderAll(); });
         mg.appendChild(div);
@@ -803,28 +944,33 @@
         const col = document.createElement("div");
         col.className = "pulse-col";
         const ratio = v / maxS;
-        col.style.height = `${v > 0 ? Math.max(15, Math.round(ratio * 100)) : 10}%`;
-        col.style.background = v <= 0 ? "rgba(22,26,43,0.07)" : (ratio > 0.78 ? "#f2b33d" : (ratio > 0.42 ? "#161a2b" : "#9aa3b5"));
+        col.style.height = `${v > 0 ? Math.max(12, Math.round(ratio * 100)) : 7}%`;
+        col.style.background = v <= 0 ? "rgba(22,26,43,0.08)" : (ratio > 0.78 ? "#f2b33d" : (ratio > 0.42 ? "#161a2b" : "#9aa3b5"));
         barsWrap.appendChild(col);
       });
 
       document.getElementById("mh-meta").textContent = focus.peak_day_msgs
-        ? `峰值 ${String(focus.peak_day_date || "").slice(5)} · ${focus.peak_day_msgs} 轮`
-        : `${fmtNum(focus.exchanges)} 轮`;
-      document.getElementById("cta-headline").textContent = `共 ${pool.length} 位 Builder`;
+        ? `PEAK ${String(focus.peak_day_date || "").slice(5)} · ${focus.peak_day_msgs}`
+        : `${fmtNum(focus.exchanges)} TURNS`;
+      if (window.__updateAsciiStamp) window.__updateAsciiStamp(focus);
     }
 
     function renderBoardTabs() {
       const wrap = document.getElementById("board-tabs");
       wrap.innerHTML = "";
+      const pool = getCombinedPool();
       BOARDS.forEach((b) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pill-tab" + (b.id === activeBoardId ? " active" : "");
-        btn.textContent = b.label;
+        btn.className = "tab-btn" + (b.id === activeBoardId ? " active" : "");
+        btn.innerHTML = `<span class="tab-idx">${b.idx}</span>${b.label}`;
         btn.addEventListener("click", () => { activeBoardId = b.id; renderAll(); });
         wrap.appendChild(btn);
       });
+      const tail = document.createElement("div");
+      tail.className = "tab-rail-right";
+      tail.textContent = `TOTAL ${pool.length}`;
+      wrap.appendChild(tail);
     }
 
     function renderLeaderboardList() {
@@ -840,80 +986,59 @@
         const isMe = !!localMe && e.handle.toLowerCase() === focusHandle;
         const row = document.createElement("div");
         row.className = "lb-row" + (isMe ? " is-me" : "");
-        const pubLink = e.public_url ? ` · <a class="brand-link" style="font-size:12px;" href="${e.public_url}" target="_blank" rel="noopener">年报 ↗</a>` : "";
+        const pubLink = e.public_url ? ` · <a style="color:var(--brand-text);text-decoration:underline;text-underline-offset:3px;" href="${e.public_url}" target="_blank" rel="noopener">年报 ↗</a>` : "";
         row.innerHTML = `
           <div class="rank-cell ${rank === 1 ? "r1" : (rank === 2 ? "r2" : "")}">#${rank}</div>
           <div class="builder-cell">
-            ${avatarHtml(e, 34)}
+            ${avatarHtml(e, 32)}
             <div class="builder-info">
               <div class="builder-line1">
                 <a class="builder-handle" href="https://github.com/${encodeURIComponent(e.handle)}" target="_blank" rel="noopener">@${e.handle}</a>
-                <span class="pill pill-blue">${e.mbti_code}</span>
-                ${e._isPreview ? `<span class="pill pill-amber">预览</span>` : ""}
+                <span class="tag">${e.mbti_code}</span>
+                ${e._isPreview ? `<span class="tag tag-amber">LOCAL</span>` : ""}
               </div>
-              <div class="builder-desc">${e.primary_agent} · ${e.models_used || "--"} 模型${pubLink}</div>
+              <div class="builder-desc">${e.mbti_title}${pubLink}</div>
             </div>
+          </div>
+          <div class="stack-cell hide-md">
+            <div>${e.primary_agent}</div>
+            <div class="stack-sub">${e.models_used || "--"} models · ${e.leverage_level}</div>
           </div>
           <div class="metric-cell">
             <div class="metric-val">${bObj.fmt(e[bObj.id])}<span class="metric-unit">${bObj.unit === "USD" ? "" : bObj.unit}</span></div>
             <div class="metric-sub">${bObj.sub(e)}</div>
           </div>
-          <div class="action-cell"><button type="button" class="pk-pill">PK</button></div>`;
-        row.querySelector(".pk-pill").addEventListener("click", () => openPkModal(e));
+          <div class="action-cell"><button type="button" class="pk-btn">PK</button></div>`;
+        row.querySelector(".pk-btn").addEventListener("click", () => openPkModal(e));
         listEl.appendChild(row);
       });
 
       const slotBar = document.getElementById("open-slot-bar");
-      if (pool.length < 20) {
+      if (pool.length < 30) {
         slotBar.style.display = "flex";
-        slotBar.innerHTML = `<span><strong>#${pool.length + 1}</strong> 虚位以待</span><a class="brand-link" href="https://github.com/${REPO}/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">提交上榜 ↗</a>`;
+        slotBar.innerHTML = `<span><strong>#${pool.length + 1}</strong> 虚位以待</span><a href="https://github.com/${REPO}/issues/new?template=leaderboard.yml" target="_blank" rel="noopener">提交上榜 ↗</a>`;
       } else {
         slotBar.style.display = "none";
       }
 
-      const sticky = document.getElementById("sticky-me");
+      const dock = document.getElementById("sticky-me");
       if (localMe) {
         const rk = rankOf(localMe, bObj.id);
-        sticky.style.display = "flex";
-        sticky.innerHTML = `
-          <div style="display:flex;align-items:center;gap:9px;">
-            <strong style="font-family:var(--display);font-size:18px;color:var(--brand-text);">#${rk.rank}</strong>
-            ${avatarHtml(localMe, 26)}
-            <span style="font-weight:600;font-size:13.5px;">@${localMe.handle}</span>
+        dock.style.display = "flex";
+        dock.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;font-family:var(--mono);">
+            <strong style="color:var(--brand-text);">#${rk.rank}</strong>
+            ${avatarHtml(localMe, 24)}
+            <span style="font-weight:600;">@${localMe.handle}</span>
+            <span class="tag tag-amber">PREVIEW</span>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <span style="font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;">${bObj.fmt(localMe[bObj.id])} ${bObj.unit === "USD" ? "" : bObj.unit}</span>
-            <a class="btn btn-amber btn-sm" href="${buildSubmitIssueUrl(localMe)}" target="_blank" rel="noopener">正式上榜 ↗</a>
+            <span style="font-family:var(--mono);font-weight:600;">${bObj.fmt(localMe[bObj.id])} ${bObj.unit === "USD" ? "" : bObj.unit}</span>
+            <a class="line-btn" style="background:var(--amber);border-color:var(--amber);font-weight:600;" href="${buildSubmitIssueUrl(localMe)}" target="_blank" rel="noopener">正式上榜 ↗</a>
           </div>`;
       } else {
-        sticky.style.display = "none";
+        dock.style.display = "none";
       }
-    }
-
-    function renderCommunityFeed() {
-      const feed = document.getElementById("community-feed");
-      feed.innerHTML = "";
-      const entries = (boardData.entries || []).map(normalizeEntry).filter((e) => e.note);
-      feed.className = entries.length <= 1 ? "notes-list single" : "notes-list";
-      entries.forEach((e) => {
-        const art = document.createElement("article");
-        art.className = "note-card";
-        art.innerHTML = `
-          <div class="note-top">
-            <div class="note-author">
-              ${avatarHtml(e, 30)}
-              <strong style="font-size:14px;">@${e.handle}</strong>
-              <span class="pill pill-blue">${e.mbti_code}</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              ${e.public_url ? `<a class="brand-link" href="${e.public_url}" target="_blank" rel="noopener">年报 ↗</a>` : ""}
-              <button type="button" class="pk-pill note-pk-btn">PK</button>
-            </div>
-          </div>
-          <p class="note-text">${e.note}</p>`;
-        art.querySelector(".note-pk-btn").addEventListener("click", () => openPkModal(e));
-        feed.appendChild(art);
-      });
     }
 
     function getSampleChallenger() {
@@ -936,20 +1061,20 @@
       currentPkOpponent = { me, opp: opponent };
 
       const metrics = [
-        { lbl: "算力", a: me.tokens_yi, b: opponent.tokens_yi, fa: `${me.tokens_yi} 亿`, fb: `${opponent.tokens_yi} 亿` },
-        { lbl: "API 估值", a: me.est_api_usd, b: opponent.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opponent.est_api_usd)}` },
-        { lbl: "活跃", a: me.active_days, b: opponent.active_days, fa: `${me.active_days} 天`, fb: `${opponent.active_days} 天` },
-        { lbl: "连击", a: me.longest_streak, b: opponent.longest_streak, fa: `${me.longest_streak} 天`, fb: `${opponent.longest_streak} 天` },
-        { lbl: "杠杆", a: me.leverage_ratio, b: opponent.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opponent.leverage_ratio}×` },
-        { lbl: "模型", a: me.models_used, b: opponent.models_used, fa: `${me.models_used} 个`, fb: `${opponent.models_used} 个` },
+        { lbl: "TOKENS", a: me.tokens_yi, b: opponent.tokens_yi, fa: `${me.tokens_yi} 亿`, fb: `${opponent.tokens_yi} 亿` },
+        { lbl: "API USD", a: me.est_api_usd, b: opponent.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opponent.est_api_usd)}` },
+        { lbl: "DAYS", a: me.active_days, b: opponent.active_days, fa: `${me.active_days}d`, fb: `${opponent.active_days}d` },
+        { lbl: "STREAK", a: me.longest_streak, b: opponent.longest_streak, fa: `${me.longest_streak}d`, fb: `${opponent.longest_streak}d` },
+        { lbl: "LEVERAGE", a: me.leverage_ratio, b: opponent.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opponent.leverage_ratio}×` },
+        { lbl: "MODELS", a: me.models_used, b: opponent.models_used, fa: `${me.models_used}`, fb: `${opponent.models_used}` },
       ];
       let sA = 0, sB = 0;
       metrics.forEach((m) => { if (m.a > m.b) sA++; else if (m.b > m.a) sB++; });
 
       document.getElementById("pk-versus").innerHTML = `
-        <div class="pk-side">${avatarHtml(me, 40)}<strong style="font-size:14px;">@${me.handle}</strong><span class="pill pill-blue">${me.mbti_code}</span></div>
+        <div class="pk-side">${avatarHtml(me, 38)}<strong style="font-size:13.5px;">@${me.handle}</strong><span class="tag">${me.mbti_code}</span></div>
         <div class="pk-score">${sA} : ${sB}</div>
-        <div class="pk-side">${avatarHtml(opponent, 40)}<strong style="font-size:14px;">@${opponent.handle}</strong><span class="pill pill-blue">${opponent.mbti_code}</span></div>`;
+        <div class="pk-side">${avatarHtml(opponent, 38)}<strong style="font-size:13.5px;">@${opponent.handle}</strong><span class="tag">${opponent.mbti_code}</span></div>`;
 
       const barsEl = document.getElementById("pk-bars");
       barsEl.innerHTML = "";
@@ -971,14 +1096,8 @@
 
       document.getElementById("pk-verdict").textContent = localMe
         ? `${me.mbti_code} vs ${opponent.mbti_code}`
-        : `${me.mbti_code} vs ${opponent.mbti_code} · 示例预演，导入凭据可换本人数据`;
+        : `${me.mbti_code} vs ${opponent.mbti_code} · 示例预演，点「导入凭据」换本人数据`;
       document.getElementById("pk-modal").classList.add("open");
-    }
-
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
     function exportPkPng() {
@@ -987,40 +1106,43 @@
       const W = 1080, H = 1350, c = document.createElement("canvas");
       c.width = W; c.height = H; const ctx = c.getContext("2d");
       ctx.fillStyle = "#fafaf8"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#ffffff"; roundRect(ctx, 56, 56, W - 112, H - 112, 24); ctx.fill();
-      ctx.strokeStyle = "rgba(22,26,43,0.12)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(52, 52, W - 104, H - 104);
+      ctx.strokeStyle = "#161a2b"; ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
 
-      ctx.font = '600 20px "DM Sans", sans-serif'; ctx.fillStyle = "#8a5a08";
-      ctx.fillText("ANNUAL RINGS 2026 · 1v1 PK", 96, 128);
+      ctx.font = '600 20px Menlo, monospace'; ctx.fillStyle = "#8a5a08";
+      ctx.fillText("ANNUAL RINGS 2026 // 1v1 PK", 92, 124);
       const metrics = [
-        { lbl: "算力", a: me.tokens_yi, b: opp.tokens_yi, fa: `${me.tokens_yi} 亿`, fb: `${opp.tokens_yi} 亿` },
-        { lbl: "API 估值", a: me.est_api_usd, b: opp.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opp.est_api_usd)}` },
-        { lbl: "活跃", a: me.active_days, b: opp.active_days, fa: `${me.active_days} 天`, fb: `${opp.active_days} 天` },
-        { lbl: "连击", a: me.longest_streak, b: opp.longest_streak, fa: `${me.longest_streak} 天`, fb: `${opp.longest_streak} 天` },
-        { lbl: "杠杆", a: me.leverage_ratio, b: opp.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opp.leverage_ratio}×` },
-        { lbl: "模型", a: me.models_used, b: opp.models_used, fa: `${me.models_used} 个`, fb: `${opp.models_used} 个` },
+        { lbl: "TOKENS", a: me.tokens_yi, b: opp.tokens_yi, fa: `${me.tokens_yi} 亿`, fb: `${opp.tokens_yi} 亿` },
+        { lbl: "API USD", a: me.est_api_usd, b: opp.est_api_usd, fa: `$${fmtNum(me.est_api_usd)}`, fb: `$${fmtNum(opp.est_api_usd)}` },
+        { lbl: "DAYS", a: me.active_days, b: opp.active_days, fa: `${me.active_days}d`, fb: `${opp.active_days}d` },
+        { lbl: "STREAK", a: me.longest_streak, b: opp.longest_streak, fa: `${me.longest_streak}d`, fb: `${opp.longest_streak}d` },
+        { lbl: "LEVERAGE", a: me.leverage_ratio, b: opp.leverage_ratio, fa: `${me.leverage_ratio}×`, fb: `${opp.leverage_ratio}×` },
+        { lbl: "MODELS", a: me.models_used, b: opp.models_used, fa: `${me.models_used}`, fb: `${opp.models_used}` },
       ];
       let sA = 0, sB = 0; metrics.forEach((m) => { if (m.a > m.b) sA++; else if (m.b > m.a) sB++; });
-      ctx.font = '500 44px "Newsreader", "Songti SC", Georgia, serif'; ctx.fillStyle = "#161a2b";
-      ctx.fillText(`@${me.handle}`, 96, 232);
-      ctx.textAlign = "right"; ctx.fillText(`@${opp.handle}`, W - 96, 232);
-      ctx.textAlign = "center"; ctx.font = '500 66px "Newsreader", Georgia, serif'; ctx.fillStyle = "#8a5a08";
-      ctx.fillText(`${sA} : ${sB}`, W / 2, 240);
+      ctx.font = '500 42px "Newsreader", Georgia, serif'; ctx.fillStyle = "#161a2b";
+      ctx.fillText(`@${me.handle}`, 92, 224);
+      ctx.textAlign = "right"; ctx.fillText(`@${opp.handle}`, W - 92, 224);
+      ctx.textAlign = "center"; ctx.font = '500 64px "Newsreader", Georgia, serif'; ctx.fillStyle = "#8a5a08";
+      ctx.fillText(`${sA} : ${sB}`, W / 2, 232);
 
-      let y = 380; const barHalf = (W - 192 - 64) / 2;
+      ctx.strokeStyle = "rgba(22,26,43,0.16)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(92, 286); ctx.lineTo(W - 92, 286); ctx.stroke();
+
+      let y = 372; const barHalf = (W - 184 - 60) / 2;
       metrics.forEach((m) => {
         const maxV = Math.max(m.a, m.b, 1);
-        const wa = Math.max(24, (m.a / maxV) * barHalf), wb = Math.max(24, (m.b / maxV) * barHalf);
-        ctx.textAlign = "left"; ctx.font = '600 26px "DM Sans", sans-serif'; ctx.fillStyle = m.a >= m.b ? "#8a5a08" : "#525563"; ctx.fillText(m.fa, 96, y);
-        ctx.textAlign = "center"; ctx.font = '500 20px "DM Sans", sans-serif'; ctx.fillStyle = "#6e717e"; ctx.fillText(m.lbl, W / 2, y - 2);
-        ctx.textAlign = "right"; ctx.font = '600 26px "DM Sans", sans-serif'; ctx.fillStyle = m.b >= m.a ? "#8a5a08" : "#525563"; ctx.fillText(m.fb, W - 96, y);
-        ctx.fillStyle = "#f3f2ef"; roundRect(ctx, 96, y + 18, barHalf, 12, 6); ctx.fill(); roundRect(ctx, W / 2 + 32, y + 18, barHalf, 12, 6); ctx.fill();
-        ctx.fillStyle = m.a >= m.b ? "#f2b33d" : "#cbd2de"; roundRect(ctx, 96 + (barHalf - wa), y + 18, wa, 12, 6); ctx.fill();
-        ctx.fillStyle = m.b >= m.a ? "#f2b33d" : "#cbd2de"; roundRect(ctx, W / 2 + 32, y + 18, wb, 12, 6); ctx.fill();
+        const wa = Math.max(20, (m.a / maxV) * barHalf), wb = Math.max(20, (m.b / maxV) * barHalf);
+        ctx.textAlign = "left"; ctx.font = '600 24px Menlo, monospace'; ctx.fillStyle = m.a >= m.b ? "#8a5a08" : "#525563"; ctx.fillText(m.fa, 92, y);
+        ctx.textAlign = "center"; ctx.font = '500 18px Menlo, monospace'; ctx.fillStyle = "#757986"; ctx.fillText(m.lbl, W / 2, y - 2);
+        ctx.textAlign = "right"; ctx.font = '600 24px Menlo, monospace'; ctx.fillStyle = m.b >= m.a ? "#8a5a08" : "#525563"; ctx.fillText(m.fb, W - 92, y);
+        ctx.fillStyle = "#f3f2ef"; ctx.fillRect(92, y + 18, barHalf, 10); ctx.fillRect(W / 2 + 30, y + 18, barHalf, 10);
+        ctx.fillStyle = m.a >= m.b ? "#f2b33d" : "#cbd2de"; ctx.fillRect(92 + (barHalf - wa), y + 18, wa, 10);
+        ctx.fillStyle = m.b >= m.a ? "#f2b33d" : "#cbd2de"; ctx.fillRect(W / 2 + 30, y + 18, wb, 10);
         y += 128;
       });
-      ctx.textAlign = "left"; ctx.font = '500 18px ui-monospace, Menlo, monospace'; ctx.fillStyle = "#6e717e";
-      ctx.fillText("moolukk.github.io/annual-rings", 96, H - 96);
+      ctx.textAlign = "left"; ctx.font = '500 18px Menlo, monospace'; ctx.fillStyle = "#757986";
+      ctx.fillText("moolukk.github.io/annual-rings", 92, H - 92);
       const link = document.createElement("a"); link.download = `annual-rings-2026-pk-${me.handle}-vs-${opp.handle}.png`; link.href = c.toDataURL("image/png"); link.click();
     }
 
@@ -1030,42 +1152,268 @@
       const W = 1080, H = 1350, c = document.createElement("canvas");
       c.width = W; c.height = H; const ctx = c.getContext("2d");
       ctx.fillStyle = "#fafaf8"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#ffffff"; roundRect(ctx, 56, 56, W - 112, H - 112, 24); ctx.fill();
-      ctx.strokeStyle = "rgba(22,26,43,0.12)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(52, 52, W - 104, H - 104);
+      ctx.strokeStyle = "#161a2b"; ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
 
-      ctx.font = '600 20px "DM Sans", sans-serif'; ctx.fillStyle = "#8a5a08";
-      ctx.fillText("ANNUAL RINGS 2026", 96, 128);
-      ctx.font = '500 62px "Newsreader", "Songti SC", Georgia, serif'; ctx.fillStyle = "#161a2b";
-      ctx.fillText(`@${focus.handle}`, 96, 224);
-      ctx.font = '500 24px "DM Sans", sans-serif'; ctx.fillStyle = "#525563";
-      ctx.fillText(`${focus.mbti_code} · ${focus.primary_agent} · ${focus.models_used} 模型`, 96, 272);
+      ctx.font = '600 20px Menlo, monospace'; ctx.fillStyle = "#8a5a08";
+      ctx.fillText("ANNUAL RINGS 2026 // LEADERBOARD", 92, 124);
+      ctx.font = '500 60px "Newsreader", Georgia, serif'; ctx.fillStyle = "#161a2b";
+      ctx.fillText(`@${focus.handle}`, 92, 222);
+      ctx.font = '500 22px Menlo, monospace'; ctx.fillStyle = "#525563";
+      ctx.fillText(`${focus.mbti_code} · ${focus.primary_agent} · ${focus.models_used} MODELS`, 92, 268);
 
       const items = [
-        { k: "算力", v: `#${rankOf(focus, "tokens_yi").rank}`, sub: `${focus.tokens_yi} 亿 · $${fmtNum(focus.est_api_usd)}` },
-        { k: "活跃", v: `#${rankOf(focus, "active_days").rank}`, sub: `${focus.active_days} 天 · ${fmtNum(focus.exchanges)} 轮` },
-        { k: "连击", v: `#${rankOf(focus, "longest_streak").rank}`, sub: `${focus.longest_streak} 天` },
-        { k: "杠杆", v: `#${rankOf(focus, "leverage_ratio").rank}`, sub: `${focus.leverage_level} · ${focus.leverage_ratio}×` },
+        { k: "01 TOKENS", v: `#${rankOf(focus, "tokens_yi").rank}`, sub: `${focus.tokens_yi} 亿 · $${fmtNum(focus.est_api_usd)}` },
+        { k: "02 DAYS", v: `#${rankOf(focus, "active_days").rank}`, sub: `${focus.active_days}d · ${fmtNum(focus.exchanges)} turns` },
+        { k: "03 STREAK", v: `#${rankOf(focus, "longest_streak").rank}`, sub: `${focus.longest_streak} days` },
+        { k: "04 LEVERAGE", v: `#${rankOf(focus, "leverage_ratio").rank}`, sub: `${focus.leverage_level} · ${focus.leverage_ratio}×` },
       ];
       items.forEach((it, i) => {
-        const x = 96 + (i % 2) * 452, y = 360 + Math.floor(i / 2) * 284;
-        ctx.fillStyle = "#fafaf8"; roundRect(ctx, x, y, 432, 256, 16); ctx.fill();
-        ctx.strokeStyle = "rgba(22,26,43,0.1)"; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.font = '500 20px "DM Sans", sans-serif'; ctx.fillStyle = "#6e717e"; ctx.fillText(it.k, x + 28, y + 48);
-        ctx.font = '500 80px "Newsreader", Georgia, serif'; ctx.fillStyle = i === 0 ? "#8a5a08" : "#161a2b"; ctx.fillText(it.v, x + 28, y + 150);
-        ctx.font = '400 22px "DM Sans", sans-serif'; ctx.fillStyle = "#525563"; ctx.fillText(it.sub, x + 28, y + 212);
+        const x = 92 + (i % 2) * 448, y = 352 + Math.floor(i / 2) * 280;
+        ctx.fillStyle = "#fafaf8"; ctx.fillRect(x, y, 448, 280);
+        ctx.strokeStyle = "rgba(22,26,43,0.16)"; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, 448, 280);
+        ctx.font = '500 18px Menlo, monospace'; ctx.fillStyle = "#757986"; ctx.fillText(it.k, x + 28, y + 48);
+        ctx.font = '500 84px "Newsreader", Georgia, serif'; ctx.fillStyle = i === 0 ? "#8a5a08" : "#161a2b"; ctx.fillText(it.v, x + 28, y + 156);
+        ctx.font = '400 20px Menlo, monospace'; ctx.fillStyle = "#525563"; ctx.fillText(it.sub, x + 28, y + 220);
       });
-      ctx.font = '500 18px ui-monospace, Menlo, monospace'; ctx.fillStyle = "#6e717e";
-      ctx.fillText("moolukk.github.io/annual-rings", 96, H - 96);
+      ctx.font = '500 18px Menlo, monospace'; ctx.fillStyle = "#757986";
+      ctx.fillText("moolukk.github.io/annual-rings", 92, H - 92);
       const link = document.createElement("a"); link.download = `annual-rings-2026-rank-${focus.handle}.png`; link.href = c.toDataURL("image/png"); link.click();
     }
 
     function renderAll() {
-      renderMeDashboard();
+      renderLeftPane();
       renderBoardTabs();
       renderLeaderboardList();
-      renderCommunityFeed();
     }
 
+    /* -----------------------------------------------------------
+       Cursor-Reactive Architectural ASCII Field (Zero idle CPU)
+       ----------------------------------------------------------- */
+    (function initAsciiField() {
+      const canvas = document.getElementById("ascii-canvas");
+      const ctx = canvas.getContext("2d");
+      const coordEl = document.getElementById("ascii-coords");
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const GLYPHS = ["·", ":", "-", "=", "+", "*", "#", "@"];
+      const CELL_W = 16, CELL_H = 19;
+
+      let W = 0, H = 0, cols = 0, rows = 0, dpr = 1;
+      let energy = new Float32Array(0);
+      let baseDots = [];
+      let asciiArt = [];
+      let ripples = [];
+      let ptr = { x: -9999, y: -9999, active: false };
+      let rafId = null;
+
+      let asciiStampLines = [
+        "+--[ ANNUAL RINGS // 2026 ]--+",
+        "| 01 TOKENS  : 466.0 亿      |",
+        "| 02 ACTIVE  : 226 DAYS      |",
+        "| 03 STREAK  : 38 DAYS       |",
+        "| 04 LEVER   : L5 · 19.6x    |",
+        "+--[ 100% LOCAL · ZERO UP ]--+",
+      ];
+
+      function buildAsciiArt() {
+        asciiArt = [];
+        // 1. Subtle concentric ASCII annual-ring figure centered in lower-left drafting window
+        const leftCx = W > 960 ? 195 : W * 0.5;
+        const leftCy = W > 960 ? Math.min(H - 170, 610) : 0;
+        if (W > 960 && H > 560) {
+          const ringRadii = [34, 62, 90, 118];
+          const ringGlyphs = ["o", ":", "·", "-"];
+          for (let r = 0; r < rows; r++) {
+            const cy = r * CELL_H + 12;
+            if (cy < 450 || cy > H - 56) continue;
+            for (let c = 0; c < cols; c++) {
+              const cx = c * CELL_W + 6;
+              if (cx < 14 || cx > 376) continue;
+              const d = Math.hypot((cx - leftCx) * 0.92, (cy - leftCy) * 1.05);
+              for (let k = 0; k < ringRadii.length; k++) {
+                if (Math.abs(d - ringRadii[k]) < 7.5) {
+                  asciiArt.push({ x: cx, y: cy, ch: ringGlyphs[k], a: k === 0 ? 0.34 : 0.22, gold: k === 1 });
+                  break;
+                }
+              }
+            }
+          }
+        }
+        // 2. Crisp architectural telemetry stamps in the right open drafting field
+        if (W > 960) {
+          const stamps = [
+            { x: W - 275, y: H - 155, lines: asciiStampLines },
+            { x: 430, y: H - 102, lines: [
+              ":: 00:00  ....  06:00  ::::  12:00  ====  18:00  ::::  24:00",
+              ":: SCALE  1:365 // MOVE CURSOR OR CLICK TO RIPPLE ASCII FIELD",
+            ]},
+          ];
+          stamps.forEach((st) => {
+            st.lines.forEach((line, li) => {
+              for (let ci = 0; ci < line.length; ci++) {
+                const ch = line[ci];
+                if (ch !== " ") {
+                  asciiArt.push({ x: st.x + ci * 7.2, y: st.y + li * 16, ch, a: 0.26, gold: false });
+                }
+              }
+            });
+          });
+        }
+      }
+
+      window.__updateAsciiStamp = (f) => {
+        const pad = (s, n) => String(s).padEnd(n, " ");
+        asciiStampLines = [
+          "+--[ ANNUAL RINGS // 2026 ]--+",
+          `| 01 TOKENS  : ${pad(`${(f.tokens_yi / 10).toFixed(1)}B`, 13)} |`,
+          `| 02 ACTIVE  : ${pad(`${f.active_days} DAYS`, 13)} |`,
+          `| 03 STREAK  : ${pad(`${f.longest_streak} DAYS`, 13)} |`,
+          `| 04 LEVER   : ${pad(`${f.leverage_level} · ${f.leverage_ratio}x`, 13)} |`,
+          "+--[ 100% LOCAL · ZERO UP ]--+",
+        ];
+        if (W > 0) { buildAsciiArt(); drawFrame(); }
+      };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(W / CELL_W) + 1;
+        rows = Math.ceil(H / CELL_H) + 1;
+        energy = new Float32Array(cols * rows);
+        baseDots = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const isCross = (c % 8 === 0 && r % 6 === 0);
+            const isMark = ((c * 11 + r * 23) % 9 === 0);
+            if (isCross || isMark) {
+              const ch = isCross ? "+" : ((c + r) % 3 === 0 ? "·" : ":");
+              baseDots.push({ x: c * CELL_W + 6, y: r * CELL_H + 12, ch, a: isCross ? 0.24 : 0.14 });
+            }
+          }
+        }
+        buildAsciiArt();
+        drawFrame();
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.font = '500 11.5px ui-monospace, "SF Mono", Menlo, monospace';
+        ctx.textBaseline = "middle";
+
+        // 1. Resting architectural ASCII grid marks
+        for (let i = 0; i < baseDots.length; i++) {
+          const d = baseDots[i];
+          ctx.fillStyle = `rgba(22, 26, 43, ${d.a})`;
+          ctx.fillText(d.ch, d.x, d.y);
+        }
+
+        // 2. Resting ASCII annual-ring & drafting telemetry diagrams (react slightly to pointer!)
+        for (let i = 0; i < asciiArt.length; i++) {
+          const item = asciiArt[i];
+          let ox = 0, oy = 0, alpha = item.a;
+          if (ptr.active) {
+            const dx = item.x - ptr.x, dy = item.y - ptr.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              const f = 1 - dist / 130;
+              ox = dx * f * 0.08;
+              oy = dy * f * 0.08;
+              alpha = Math.min(0.75, alpha + f * 0.42);
+            }
+          }
+          ctx.fillStyle = item.gold
+            ? `rgba(138, 90, 8, ${alpha.toFixed(3)})`
+            : `rgba(22, 26, 43, ${alpha.toFixed(3)})`;
+          ctx.fillText(item.ch, item.x + ox, item.y + oy);
+        }
+
+        // 3. Active hover wake & click ripples
+        let anyHot = false;
+        const now = performance.now();
+        ripples = ripples.filter((rp) => now - rp.t < 960);
+        if (ripples.length) anyHot = true;
+
+        for (let r = 0; r < rows; r++) {
+          const cy = r * CELL_H + 12;
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            const cx = c * CELL_W + 6;
+            let e = energy[idx];
+
+            if (ptr.active) {
+              const dx = cx - ptr.x, dy = cy - ptr.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 155) {
+                const boost = (1 - dist / 155) * 0.92;
+                if (boost > e) e = boost;
+              }
+            }
+
+            for (let k = 0; k < ripples.length; k++) {
+              const rp = ripples[k];
+              const age = (now - rp.t) / 960;
+              const rad = age * 360;
+              const band = Math.abs(Math.hypot(cx - rp.x, cy - rp.y) - rad);
+              if (band < 38) {
+                const wave = (1 - band / 38) * (1 - age) * 1.15;
+                if (wave > e) e = wave;
+              }
+            }
+
+            if (e > 0.025) {
+              anyHot = true;
+              const gi = Math.min(GLYPHS.length - 1, Math.floor(e * (GLYPHS.length - 1)));
+              const glyph = GLYPHS[gi];
+              const isGold = e > 0.46;
+              const alpha = Math.min(0.84, e * 0.78);
+              ctx.fillStyle = isGold
+                ? `rgba(138, 90, 8, ${alpha.toFixed(3)})`
+                : `rgba(22, 26, 43, ${(alpha * 0.78).toFixed(3)})`;
+              const driftX = ptr.active ? (cx - ptr.x) * e * 0.05 : 0;
+              const driftY = ptr.active ? (cy - ptr.y) * e * 0.05 : 0;
+              ctx.fillText(glyph, cx + driftX, cy + driftY);
+              energy[idx] = e * 0.9;
+            } else {
+              energy[idx] = 0;
+            }
+          }
+        }
+
+        if (anyHot || ptr.active) {
+          rafId = requestAnimationFrame(drawFrame);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function wake() {
+        if (!rafId && !reduced) rafId = requestAnimationFrame(drawFrame);
+      }
+
+      window.addEventListener("pointermove", (ev) => {
+        ptr.x = ev.clientX;
+        ptr.y = ev.clientY;
+        ptr.active = true;
+        if (coordEl) coordEl.textContent = `X:${String(Math.round(ev.clientX)).padStart(3, "0")} Y:${String(Math.round(ev.clientY)).padStart(3, "0")}`;
+        wake();
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => { ptr.active = false; });
+      window.addEventListener("pointerdown", (ev) => {
+        if (reduced) return;
+        ripples.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
+        wake();
+      }, { passive: true });
+
+      window.addEventListener("resize", resize);
+      resize();
+    })();
+
+    // UI events
     document.getElementById("close-pk").addEventListener("click", () => document.getElementById("pk-modal").classList.remove("open"));
     document.getElementById("pk-modal").addEventListener("click", (e) => { if (e.target.id === "pk-modal") e.target.classList.remove("open"); });
     document.getElementById("btn-pk-png").addEventListener("click", exportPkPng);
@@ -1100,12 +1448,12 @@
       const errEl = document.getElementById("import-err");
       try {
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error("未检测到 JSON");
+        if (!jsonMatch) throw new Error("NO_JSON");
         localMe = normalizeEntry(JSON.parse(jsonMatch[0]));
         errEl.textContent = "";
         document.getElementById("import-modal").classList.remove("open");
         renderAll();
-      } catch (err) {
+      } catch (_) {
         errEl.textContent = "JSON 格式有误";
       }
     });
@@ -1118,8 +1466,9 @@
       } catch (_) {}
     });
 
+    // Instant first paint + async live JSON hydration
     localMe = parseMeFromHash();
-    renderAll(); // Instant first paint using embedded snapshot, then hydrate live JSON
+    renderAll();
     window.addEventListener("hashchange", () => { const p = parseMeFromHash(); if (p) { localMe = p; renderAll(); } });
     fetch("./data/2026.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
