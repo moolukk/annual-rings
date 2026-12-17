@@ -26,7 +26,7 @@ SAFE_PUBLIC_TOOLS: Set[str] = {
 }
 
 
-def scrub_public_payload(digest: Dict[str, Any], narrative: Dict[str, Any]) -> tuple[Dict[str, Any], Dict[str, Any]]:
+def scrub_public_payload(digest: Dict[str, Any], narrative: Dict[str, Any], lang: str = "zh") -> tuple[Dict[str, Any], Dict[str, Any]]:
     """Deep-scrub private quotes, local paths, and internal project/repo names for public web hosting."""
     dig = copy.deepcopy(digest)
     nar = copy.deepcopy(narrative)
@@ -68,9 +68,11 @@ def scrub_public_payload(digest: Dict[str, Any], narrative: Dict[str, Any]) -> t
         out = re.sub(r"/(?:Users|home)/[^\s\"'`]+", "~", text)
         out = re.sub(r"[A-Za-z]:\\Users\\[^\s\"'`]+", "~", out)
         out = re.sub(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", "[email]", out)
+        placeholder = "a project" if lang == "en" else "某项目"
         for pat in patterns:
-            out = pat.sub("某项目", out)
-        out = re.sub(r"(?:某项目[、,，与和\s/]+)+某项目", "多个核心项目", out)
+            out = pat.sub(placeholder, out)
+        if lang != "en":
+            out = re.sub(r"(?:某项目[、,，与和\s/]+)+某项目", "多个核心项目", out)
         return out
 
     if isinstance(dig.get("meta"), dict):
@@ -118,6 +120,17 @@ def scrub_public_payload(digest: Dict[str, Any], narrative: Dict[str, Any]) -> t
         nar["roster_subtitle"] = scrub_text(nar["roster_subtitle"])
     if nar.get("share_card_verdict"):
         nar["share_card_verdict"] = scrub_text(nar["share_card_verdict"])
+    if isinstance(nar.get("agent_advice"), dict):
+        adv = nar["agent_advice"]
+        for k in ("title", "subtitle", "closing", "signoff"):
+            if adv.get(k):
+                adv[k] = scrub_text(adv[k])
+        if isinstance(adv.get("notes"), list):
+            for item in adv["notes"]:
+                if isinstance(item, dict):
+                    for k in ("heading", "body", "evidence"):
+                        if item.get(k):
+                            item[k] = scrub_text(item[k])
 
     return dig, nar
 
@@ -149,6 +162,7 @@ def main() -> int:
     parser.add_argument("--fig1", default="", help="Optional path to FIG. 01 illustration")
     parser.add_argument("--fig2", default="", help="Optional path to FIG. 02 illustration")
     parser.add_argument("--template", default="", help="Optional path to template.html (defaults to ../assets/template.html)")
+    parser.add_argument("--lang", choices=["zh", "en"], default="zh", help="Output UI language: zh (default) or en")
     parser.add_argument("--public", action="store_true", help="Export deeply sanitized public edition (zero private quotes, paths, or internal projects)")
     parser.add_argument("--output", required=True, help="Destination HTML file path")
     args = parser.parse_args()
@@ -166,7 +180,7 @@ def main() -> int:
     fig2_path = args.fig2 or (narrative.get("illustrations") or {}).get("fig_02")
 
     if args.public:
-        digest, narrative = scrub_public_payload(digest, narrative)
+        digest, narrative = scrub_public_payload(digest, narrative, lang=args.lang)
 
     illustrations: Dict[str, Optional[str]] = {
         "fig_01": encode_image_data_uri(fig1_path),
@@ -174,6 +188,7 @@ def main() -> int:
     }
 
     payload = {
+        "lang": args.lang,
         "public_mode": bool(args.public),
         "digest": digest,
         "narrative": narrative,
@@ -182,6 +197,8 @@ def main() -> int:
 
     year = str((digest.get("meta") or {}).get("year") or "2026")
     html = tpl_path.read_text(encoding="utf-8")
+    if args.lang == "en":
+        html = html.replace('<html lang="zh-CN">', '<html lang="en">', 1)
     html = html.replace("{{YEAR}}", year)
     html = html.replace("__ANNUAL_RINGS_PAYLOAD__", safe_json_for_script_tag(payload))
 
@@ -189,7 +206,7 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
     print(
-        f"Rendered {out_path} ({len(html):,} bytes, public={args.public}, "
+        f"Rendered {out_path} ({len(html):,} bytes, lang={args.lang}, public={args.public}, "
         f"fig_01={'custom' if illustrations['fig_01'] else 'svg'}, "
         f"fig_02={'custom' if illustrations['fig_02'] else 'svg'})",
         file=sys.stderr,

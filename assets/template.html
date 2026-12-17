@@ -1159,7 +1159,7 @@
 
   .phrase-row {
     display: grid;
-    grid-template-columns: 94px 92px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(114px, auto) minmax(0, 1fr);
     gap: 12px;
     align-items: center;
     padding: 10px 14px;
@@ -1841,7 +1841,99 @@
   .fp-state { font-size: 9px; color: var(--ink-3); }
 
   /* =========================================================
-     SLIDE 09: 3D COLLECTOR'S SHARE CARD & LEADERBOARD RECEIPT
+     SLIDE 09: NOTES FROM YOUR AGENT (ADVICE FOR NEXT YEAR)
+     ========================================================= */
+  .advice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .advice-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 15px 17px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 200ms var(--ease-out), border-color 180ms ease, box-shadow 200ms ease;
+  }
+  .advice-card:hover { transform: translateY(-2px); border-color: var(--rule-strong); box-shadow: var(--shadow-lift); }
+  .advice-card.active {
+    border-color: var(--monet-ochre);
+    background: linear-gradient(145deg, rgba(244, 231, 185, 0.2), rgba(255, 253, 249, 0.96));
+    box-shadow: 0 6px 18px rgba(192, 133, 38, 0.11);
+  }
+  .advice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .advice-idx {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--monet-ochre);
+    letter-spacing: 0.08em;
+  }
+  .advice-ev {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    padding: 2px 8px;
+    background: rgba(242, 237, 227, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 78%;
+  }
+  .advice-heading {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.35;
+    margin: 2px 0 0;
+  }
+  .advice-body {
+    font-size: 12.6px;
+    color: var(--ink-2);
+    line-height: 1.66;
+    margin: 0;
+  }
+  .advice-signoff {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(201, 223, 238, 0.16), rgba(244, 231, 185, 0.2));
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .advice-closing {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink);
+    margin: 0;
+  }
+  .advice-sig {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--monet-blue-deep);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     SLIDE 10: 3D COLLECTOR'S SHARE CARD & LEADERBOARD RECEIPT
      ========================================================= */
   .share-studio {
     display: grid;
@@ -2219,6 +2311,9 @@
 
     .drift-row { grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 10px 12px; }
     .bench-grid { grid-template-columns: 1fr; gap: 8px; }
+    .advice-grid { grid-template-columns: 1fr; gap: 9px; }
+    .advice-card { padding: 12px 13px; }
+    .advice-signoff { padding: 11px 13px; }
     .wow-strip { padding: 10px 12px; }
     .roster-table-wrap, .timeline-track { -webkit-overflow-scrolling: touch; }
 
@@ -2272,7 +2367,7 @@
         </svg>
         <span id="tb-brand">ANNUAL RINGS · 2026</span>
       </span>
-      <span class="topbar-chapter" id="tb-chapter">01 / 09 · 卷首与年轮</span>
+      <span class="topbar-chapter" id="tb-chapter">01 / 10 · 卷首与年轮</span>
     </div>
     <div class="topbar-actions">
       <button class="tool-btn" id="btn-mode" type="button" title="切换沉浸翻页剧场或通览全卷长页">通览全卷</button>
@@ -2292,7 +2387,7 @@
       <span class="crosshair br" aria-hidden="true"></span>
 
       <div class="scale-bar">
-        <span id="scale-left">SHEET 01 / 09 · ARCHIVAL CHRONICLE</span>
+        <span id="scale-left">SHEET 01 / 10 · ARCHIVAL CHRONICLE</span>
         <span>SCALE 1 : 365 DAYS · 100% LOCAL · ZERO UPLOAD</span>
       </div>
 
@@ -2626,12 +2721,31 @@
         </section>
 
         <!-- =================================================
-             SLIDE 09: 3D COLLECTOR'S CARD & LEADERBOARD RECEIPT
+             SLIDE 09: NOTES FROM YOUR AGENT (ADVICE FOR NEXT YEAR)
              ================================================= -->
-        <section class="slide" data-title="卡片与榜单">
+        <section class="slide" data-title="Agent 建议" data-title-en="Agent's Notes">
+          <div class="kicker stagger d1">
+            <span class="kicker-swatch" style="background: var(--monet-ochre);"></span>
+            <span>09 · NOTES FROM YOUR AGENT</span>
+          </div>
+          <h2 class="sec-title stagger d1" id="advice-title">如果由 Agent 给明年的你提几条建议</h2>
+          <p class="sec-sub stagger d2" id="advice-sub">基于今年跨端对话里反复出现的真实模式，不讲客套，只留四条实在的备忘。</p>
+
+          <div class="advice-grid stagger d3" id="advice-grid"></div>
+
+          <div class="advice-signoff stagger d4">
+            <p class="advice-closing" id="advice-closing"></p>
+            <span class="advice-sig" id="advice-sig"></span>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SLIDE 10: 3D COLLECTOR'S CARD & LEADERBOARD RECEIPT
+             ================================================= -->
+        <section class="slide" data-title="卡片与榜单" data-title-en="Print Card">
           <div class="kicker stagger d1">
             <span class="kicker-swatch" style="background: var(--accent-coral);"></span>
-            <span>09 · ARCHIVAL PRINT CARD &amp; LEADERBOARD</span>
+            <span>10 · ARCHIVAL PRINT CARD &amp; LEADERBOARD</span>
           </div>
           <h2 class="sec-title stagger d1">把 2026 折成一张可以带走的卡片</h2>
           <p class="sec-sub stagger d2">只留真实刻度、年轮、Vibe 人格与岁末寄语；所有私人原句与本机路径永远留在本地。</p>
@@ -2736,7 +2850,7 @@
     <button class="nav-btn" id="btn-prev" type="button" disabled>← 上一页</button>
     <div class="nav-center">
       <div class="step-ticks" id="step-ticks"></div>
-      <span class="nav-label" id="nav-label">01 / 09 · 卷首与年轮</span>
+      <span class="nav-label" id="nav-label">01 / 10 · 卷首与年轮</span>
     </div>
     <button class="nav-btn primary" id="btn-next" type="button">下一页 →</button>
   </nav>
@@ -2751,6 +2865,57 @@
     const D = PAYLOAD.digest;
     const N = PAYLOAD.narrative;
     const ILLUS = PAYLOAD.illustrations || {};
+    const IS_EN = (PAYLOAD.lang === "en") || (N.lang === "en");
+    const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const SLIDE_TITLES_EN = [
+      "Cover & Rings", "Tokens & Cost", "Active Days", "Unspoken Speech",
+      "Vibe Persona", "24h Rhythm", "Seasonal Drift", "Models & Shocks",
+      "Agent's Notes", "Print Card"
+    ];
+
+    if (IS_EN) {
+      document.title = `Annual Rings · ${D.meta.year}`;
+      const setTxt = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+      setTxt("#btn-mode", "Full Scroll");
+      setTxt("#btn-sound", "Sound: Off");
+      setTxt("#btn-privacy", "Privacy");
+      setTxt("#btn-jump-share", "Print Card");
+      setTxt("#btn-prev", "← Prev");
+      setTxt("#btn-next", "Next →");
+      setTxt(".preface-wish-label", "INSCRIPTION");
+      const slideEls = document.querySelectorAll(".slide");
+      slideEls.forEach((s, i) => { if (SLIDE_TITLES_EN[i]) s.dataset.title = SLIDE_TITLES_EN[i]; });
+      setTxt('[data-title="Unspoken Speech"] .sec-title', "Things you didn't have to say out loud");
+      setTxt('[data-title="Seasonal Drift"] .sec-title', "Where your focus drifted across the year");
+      setTxt('[data-title="Seasonal Drift"] .sec-sub', "Click any quarter to inspect its main thread and brief detours.");
+      setTxt("#s8-tabs [data-tab='shocks']", "01 Benchmark Vertigo");
+      setTxt("#s8-tabs [data-tab='roster']", "02 Tools & Model Hopping");
+      setTxt("#wow-strip .mono-cell", "LOCAL REACTIONS · SPONTANEOUS EXCLAMATIONS IN YOUR LOGS");
+      setTxt("#wow-subline", "Every leaderboard launch broke the ceiling; your own logs caught the reactions.");
+      const wowUnit = document.querySelector("#wow-count")?.nextElementSibling;
+      if (wowUnit) wowUnit.textContent = "×";
+      setTxt("#roster-filter-hint", "Filter tools & models by vendor:");
+      const hmMap = { all: "Full Year", streak: "Streak", heavy: "Heavy ≥80" };
+      document.querySelectorAll("#hm-filters .pill-btn").forEach((b) => { if (hmMap[b.dataset.filter]) b.textContent = hmMap[b.dataset.filter]; });
+      setTxt("#hm-tip", "Hover any day to inspect cross-agent turns");
+      setTxt("#clock-readout", "Scrub across bars to inspect hourly activity");
+      setTxt("#clock-mode-bar [data-cmode='all']", "All Turns");
+      setTxt("#clock-mode-bar [data-cmode='living']", "Natural Language");
+      setTxt("#style-sub", "Computed deterministically from prompt habits, delegation leverage, and circadian rhythm.");
+      setTxt('[data-title="Print Card"] .sec-title', `Fold ${D.meta.year} into a card you can keep`);
+      setTxt('[data-title="Print Card"] .sec-sub', "Only aggregate scales, rings, Vibe persona, and sign-off. Raw prompts and local paths stay on your machine.");
+      setTxt("#btn-export-png", "Save HD PNG");
+      setTxt("#btn-share-x", "Post to X ↗");
+      setTxt("#btn-copy-text", "Copy Summary");
+      setTxt("#btn-copy-lb", "Copy Receipt");
+      setTxt("#btn-export-public", "Export Public HTML");
+      const deckMap = { overview: "Annual Rings", mbti: "Vibe MBTI", unspoken: "Unspoken", roster: "Models" };
+      document.querySelectorAll("#seg-deck button").forEach((b) => { if (deckMap[b.dataset.deck]) b.textContent = deckMap[b.dataset.deck]; });
+      const themeMap = { morning: "Morning Paper", cyanotype: "Cyanotype", darkroom: "Darkroom" };
+      document.querySelectorAll("#seg-theme button").forEach((b) => { if (themeMap[b.dataset.theme]) b.textContent = themeMap[b.dataset.theme]; });
+      const ratioMap = { portrait: "4:5 Portrait", wide: "16:9 Wide" };
+      document.querySelectorAll("#seg-ratio button").forEach((b) => { if (ratioMap[b.dataset.ratio]) b.textContent = ratioMap[b.dataset.ratio]; });
+    }
 
     const YEAR = D.meta.year;
     const AGENT_COLORS = ["#3A678C", "#C08526", "#518A66", "#7968A3", "#C16550", "#6B7280"];
@@ -3103,6 +3268,19 @@
 
     function updateDialInspector(m) {
       const mNotes = N.monthly_notes || {};
+      if (IS_EN) {
+        const mName = EN_MONTHS[(m.month || 1) - 1] || m.label;
+        document.getElementById("ins-month").textContent = `${mName} ${YEAR} · Ring ${String(m.month).padStart(2, "0")}`;
+        document.getElementById("ins-nums").textContent =
+          m.messages > 0 ? `${fmtNum(m.messages)} turns · ${m.active_days}d active · ${m.late_night} late-night` : "No local logs on disk";
+        document.getElementById("ins-note").textContent =
+          mNotes[String(m.month)] || (m.messages > 0 ? `Primary: ${m.top_agent}, active ${m.active_days} days.` : "No local logs retained for this month.");
+        const tags = [];
+        if (m.top_agent) tags.push(`Primary: ${m.top_agent}`);
+        if (m.top_terms && m.top_terms.length) tags.push(`Terms: ${m.top_terms.slice(0, 4).join(" / ")}`);
+        document.getElementById("ins-tags").textContent = tags.join("   ·   ");
+        return;
+      }
       document.getElementById("ins-month").textContent = `${m.label} · 第 ${m.month} 圈年轮`;
       document.getElementById("ins-nums").textContent =
         m.messages > 0 ? `${fmtNum(m.messages)} 轮 · ${m.active_days} 天活跃 · 深夜 ${m.late_night} 轮` : "本机无本地记录";
@@ -3120,6 +3298,7 @@
        4. Populate Slide 02: Token Economics & Interactive Equivalents
        ----------------------------------------------------------- */
     const tokensYi = Number(((ov.observed_tokens || 0) / 1e8).toFixed(1));
+    const tokensB = Number(((ov.observed_tokens || 0) / 1e9).toFixed(1));
     const estUsd = ov.estimated_api_cost_usd || 0;
     const maxPlanMonths = Math.max(1, Math.round(estUsd / 200));
     const iphoneDuos = (estUsd / 1999).toFixed(1);
@@ -3127,11 +3306,20 @@
     const muskSec = Math.max(0.1, (estUsd / 3170)).toFixed(1);
     const coffees = Math.max(1, Math.round(estUsd / 7));
 
-    document.getElementById("econ-title").textContent = `${tokensYi} 亿 Token，按 API 结账约 $${fmtNum(estUsd)}`;
-    document.getElementById("econ-sub").textContent =
-      estUsd >= 400
-        ? `如果全按零售 API 计费，大约能换 ${iphoneDuos} 台 iPhone Duo——好在包月订阅和提示词缓存替你扛住了绝大部分账单。`
-        : `仅统计本地留存完整日志的端，按公开前沿模型 API 缓存折算估算。`;
+    document.getElementById("econ-title").textContent = IS_EN
+      ? `${tokensB}B tokens observed — about $${fmtNum(estUsd)} at retail API rates`
+      : `${tokensYi} 亿 Token，按 API 结账约 $${fmtNum(estUsd)}`;
+    document.getElementById("econ-sub").textContent = IS_EN
+      ? (estUsd >= 400
+          ? `At retail API rates that's roughly ${iphoneDuos} iPhone Duos. Flat subscriptions and prompt caching absorbed almost all of it.`
+          : `Estimated from complete local session logs using cache-aware frontier API pricing.`)
+      : (estUsd >= 400
+          ? `如果全按零售 API 计费，大约能换 ${iphoneDuos} 台 iPhone Duo——好在包月订阅和提示词缓存替你扛住了绝大部分账单。`
+          : `仅统计本地留存完整日志的端，按公开前沿模型 API 缓存折算估算。`);
+    if (IS_EN) {
+      const uEl = document.querySelector(".econ-big-unit"); if (uEl) uEl.textContent = "B Tokens";
+      const cEl = document.querySelector(".econ-cost-cap"); if (cEl) cEl.textContent = "Cache-aware API est. (USD)";
+    }
 
     const eqStrip = document.getElementById("econ-equiv-strip");
     const eqSpot = document.getElementById("equiv-spotlight");
@@ -3139,7 +3327,12 @@
     const eqSpotBar = document.getElementById("equiv-spot-bar");
 
     if (estUsd > 0) {
-      const equivs = [
+      const equivs = IS_EN ? [
+        { v: `${iphoneDuos}×`, lbl: "iPhone Duo", note: `At $1,999 each, enough flagship foldables for a small founding team.`, pct: Math.min(100, Math.round((Number(iphoneDuos) / 12) * 100)) },
+        { v: `${maxPlanMonths} mo`, lbl: "Max Plan ($200/m)", note: `Roughly ${(maxPlanMonths / 12).toFixed(1)} years of top-tier flat subscription burned in one calendar year.`, pct: Math.min(100, Math.round((maxPlanMonths / 120) * 100)) },
+        { v: `${muskSec} sec`, lbl: "of Elon Musk", note: `About ${muskSec} seconds of net-worth drift at peak valuation.`, pct: 18 },
+        { v: `${fmtNum(coffees)} cups`, lbl: "Pour-Over Coffee", note: `At $7/cup, that's ${(coffees / Math.max(1, ov.active_days)).toFixed(1)} coffees every active day across ${ov.active_days} days.`, pct: Math.min(100, Math.round((coffees / 3500) * 100)) },
+      ] : [
         { v: `${iphoneDuos} 台`, lbl: "iPhone Duo", note: `按 $1,999/台 折叠旗舰折算，够给整个小团队每人配一台。`, pct: Math.min(100, Math.round((Number(iphoneDuos) / 12) * 100)) },
         { v: `${maxPlanMonths} 个月`, lbl: "Max 顶级订阅", note: `按 $200/月 折算，差不多提前透支了 ${(maxPlanMonths / 12).toFixed(1)} 年的顶配月费。`, pct: Math.min(100, Math.round((maxPlanMonths / 120) * 100)) },
         { v: `1/${fmtNum(muskDenomWan)}万`, lbl: "个 Elon Musk", note: `换算成首富的财富流速，大概就是他呼吸间 ${muskSec} 秒的账面波动。`, pct: 18 },
@@ -3168,8 +3361,8 @@
     }
 
     const elTok = document.getElementById("val-tokens-yi");
-    elTok.dataset.target = String(tokensYi);
-    elTok.textContent = String(tokensYi);
+    elTok.dataset.target = String(IS_EN ? tokensB : tokensYi);
+    elTok.textContent = String(IS_EN ? tokensB : tokensYi);
 
     const elUsd = document.getElementById("val-api-usd");
     elUsd.dataset.target = String(estUsd);
@@ -3191,10 +3384,10 @@
 
     const am = ov.action_mix || {};
     const amList = [
-      { n: am.commands || 0, zh: "终端命令执行", col: "#3A678C" },
-      { n: am.file_edits || 0, zh: "文件读写修改", col: "#518A66" },
-      { n: am.mcp_calls || 0, zh: "MCP 工具调用", col: "#7968A3" },
-      { n: am.web_searches || 0, zh: "联网检索次数", col: "#C08526" },
+      { n: am.commands || 0, zh: "终端命令执行", en: "Shell Commands", col: "#3A678C" },
+      { n: am.file_edits || 0, zh: "文件读写修改", en: "File Reads & Edits", col: "#518A66" },
+      { n: am.mcp_calls || 0, zh: "MCP 工具调用", en: "MCP Tool Calls", col: "#7968A3" },
+      { n: am.web_searches || 0, zh: "联网检索次数", en: "Web Searches", col: "#C08526" },
     ];
     const amTotal = Math.max(1, amList.reduce((s, x) => s + x.n, 0));
     const amGrid = document.getElementById("action-mix-grid");
@@ -3206,9 +3399,9 @@
       div.innerHTML = `
         <div class="action-top">
           <span class="action-num countup" data-target="${a.n}">${fmtNum(a.n)}</span>
-          <span class="action-daily">日均 ${fmtNum(perDay)}</span>
+          <span class="action-daily">${IS_EN ? `${fmtNum(perDay)}/day` : `日均 ${fmtNum(perDay)}`}</span>
         </div>
-        <div class="action-lbl">${a.zh} · 占 ${share}%</div>
+        <div class="action-lbl">${IS_EN ? `${a.en} · ${share}%` : `${a.zh} · 占 ${share}%`}</div>
         <div class="action-mini-track"><div class="action-mini-fill draw-bar" style="width:${Math.max(4, share)}%;background:${a.col};"></div></div>`;
       amGrid.appendChild(div);
     });
@@ -3216,12 +3409,20 @@
     /* -----------------------------------------------------------
        5. Populate Slide 03: Active Days, Streak & Interactive Heatmap
        ----------------------------------------------------------- */
-    document.getElementById("cadence-title").textContent = `${ov.active_days} 天在线，最长连着 ${ov.longest_streak_days} 天没停过`;
-    document.getElementById("cadence-sub").textContent = N.cadence_subtitle || `从 ${D.meta.first_record_date} 到 ${D.meta.last_record_date}，跨 ${ov.parsed_agents_count} 端留下的真实出勤脉络。`;
+    document.getElementById("cadence-title").textContent = IS_EN
+      ? `${ov.active_days} active days, ${ov.longest_streak_days} days straight without breaking the streak`
+      : `${ov.active_days} 天在线，最长连着 ${ov.longest_streak_days} 天没停过`;
+    document.getElementById("cadence-sub").textContent = N.cadence_subtitle || (IS_EN
+      ? `Cross-agent attendance from ${D.meta.first_record_date} to ${D.meta.last_record_date} across ${ov.parsed_agents_count} tools.`
+      : `从 ${D.meta.first_record_date} 到 ${D.meta.last_record_date}，跨 ${ov.parsed_agents_count} 端留下的真实出勤脉络。`);
 
     const streakRange = ov.longest_streak_range || ["", ""];
     const cKpis = document.getElementById("cadence-kpis");
-    const kpiDefs = [
+    const kpiDefs = IS_EN ? [
+      { filter: "all", lbl: "ACTIVE DAYS", num: ov.active_days, unit: "days", sub: `${D.meta.first_record_date} — ${D.meta.last_record_date}` },
+      { filter: "streak", lbl: "LONGEST STREAK", num: ov.longest_streak_days, unit: "days", sub: streakRange[0] ? `${streakRange[0]} → ${streakRange[1]} (click to highlight)` : "" },
+      { filter: "heavy", lbl: "BUSIEST DAY", raw: chatDay.date ? chatDay.date.slice(5).replace("-", ".") : "--", unit: chatDay.messages ? `${chatDay.messages} turns` : "", sub: chatDay.hour_span ? `${chatDay.hour_span[0]}–${chatDay.hour_span[1]} · click heavy days` : "" },
+    ] : [
       { filter: "all", lbl: "ACTIVE DAYS · 累计活跃", num: ov.active_days, unit: "天", sub: `统计跨度 ${D.meta.first_record_date} — ${D.meta.last_record_date}` },
       { filter: "streak", lbl: "LONGEST STREAK · 最长连击", num: ov.longest_streak_days, unit: "天不断更", sub: streakRange[0] ? `${streakRange[0]} → ${streakRange[1]}（点击点亮）` : "" },
       { filter: "heavy", lbl: "CHATTY PEAK · 最忙的一天", raw: chatDay.date ? chatDay.date.slice(5).replace("-", ".") : "--", unit: chatDay.messages ? `${chatDay.messages} 轮` : "", sub: chatDay.hour_span ? `${chatDay.hour_span[0]}–${chatDay.hour_span[1]} · 点击看高频日` : "" },
@@ -3241,6 +3442,13 @@
     });
 
     document.getElementById("hm-span-note").textContent = `全年累计 ${fmtNum(ov.total_messages)} 轮`;
+    if (IS_EN) {
+      const mSub = document.getElementById("val-msgs-sub");
+      if (mSub) mSub.textContent = `${ov.living_ratio_pct}% natural-language prompts · ${fmtNum(ov.total_human_chars)} chars`;
+      const tSub = document.getElementById("val-tools-sub");
+      if (tSub) tSub.textContent = "Observed from: " + (ov.observed_deep_sources || []).map((s) => s.agent).join(" + ");
+      document.getElementById("hm-span-note").textContent = `Total ${fmtNum(ov.total_messages)} turns`;
+    }
     const hmRects = [];
 
     (function renderHeatmap() {
@@ -3268,7 +3476,7 @@
           const lbl = document.createElementNS(NS, "text");
           lbl.setAttribute("x", x.toFixed(1)); lbl.setAttribute("y", "11");
           lbl.setAttribute("font-family", "var(--mono)"); lbl.setAttribute("font-size", "9.5"); lbl.setAttribute("fill", "#87847A");
-          lbl.textContent = `${mNum}月`;
+          lbl.textContent = IS_EN ? (EN_MONTHS[mNum - 1] || String(mNum)) : `${mNum}月`;
           svg.appendChild(lbl);
         }
 
@@ -3299,7 +3507,7 @@
         hmRects.push({ rect, item, mNum, inStreak, isPeak });
       });
 
-      ["一", "三", "五"].forEach((label, i) => {
+      (IS_EN ? ["M", "W", "F"] : ["一", "三", "五"]).forEach((label, i) => {
         const t = document.createElementNS(NS, "text");
         t.setAttribute("x", "2"); t.setAttribute("y", (topPad + (i * 2 + 1) * (cell + gap) + 10).toFixed(1));
         t.setAttribute("font-family", "var(--mono)"); t.setAttribute("font-size", "9"); t.setAttribute("fill", "#87847A");
@@ -3339,15 +3547,34 @@
     /* -----------------------------------------------------------
        6. Populate Slide 04: Unspoken Speech + Per-Agent Breakdown
        ----------------------------------------------------------- */
-    document.getElementById("filter-note").textContent =
-      `统计口径：${lf.filter_rule}（样本池 ${fmtNum(lf.living_short_denominator)} 条；点击任意短句查看各端分布）。`;
+    document.getElementById("filter-note").textContent = IS_EN
+      ? `Scope: short natural-language prompts under 100 chars without URLs or pasted code (${fmtNum(lf.living_short_denominator)} prompts; click any row for per-agent split).`
+      : `统计口径：${lf.filter_rule}（样本池 ${fmtNum(lf.living_short_denominator)} 条；点击任意短句查看各端分布）。`;
 
     const phraseDescs = N.classic_four_notes || {};
+    const phraseLabelsEn = N.classic_four_labels_en || {
+      "我觉得": "I think...",
+      "是不是": "Is it...",
+      "为什么": "Why...",
+      "你觉得": "Do you think...",
+    };
+    const catchLabelsEn = N.catchphrase_labels_en || {
+      "看下": "check this",
+      "直接": "just do",
+      "看一下": "take a look",
+      "或者": "or maybe",
+      "重新": "redo",
+      "感觉": "feels like",
+    };
     const phraseList = document.getElementById("phrase-list");
     const phraseBreakdownEl = document.getElementById("phrase-breakdown");
     const c4List = lf.classic_four || [];
     const maxP = Math.max(...c4List.map((x) => x.count), 1);
     const phraseRows = [];
+
+    function dispPhrase(p) {
+      return IS_EN ? `"${phraseLabelsEn[p] || p}"` : `「${p}」`;
+    }
 
     function showPhraseBreakdown(phraseObj, idx, withTick = false) {
       phraseRows.forEach((r, i) => r.classList.toggle("active", i === idx));
@@ -3355,8 +3582,9 @@
         .map((a, ai) => ({ name: a.name, cnt: (a.classic_four && a.classic_four[phraseObj.phrase]) || 0, col: AGENT_COLORS[ai % AGENT_COLORS.length] }))
         .filter((x) => x.cnt > 0)
         .sort((a, b) => b.cnt - a.cnt);
+      const lbl = IS_EN ? `${dispPhrase(phraseObj.phrase)} split` : `「${phraseObj.phrase}」去向拆分`;
       phraseBreakdownEl.innerHTML = `
-        <span style="color:var(--ink-2);font-weight:600;">「${phraseObj.phrase}」去向拆分</span>
+        <span style="color:var(--ink-2);font-weight:600;">${lbl}</span>
         <div class="pb-chips">${splits.map((s) => `<span class="pb-chip"><span style="width:6px;height:6px;border-radius:50%;background:${s.col};display:inline-block;"></span>${s.name} ${s.cnt}</span>`).join("")}</div>`;
       if (withTick) playTone(1180 + idx * 90, 0.013, 0.013);
     }
@@ -3366,8 +3594,8 @@
       const row = document.createElement("div");
       row.className = "phrase-row";
       row.innerHTML = `
-        <div class="phrase-count"><span class="countup" data-target="${item.count}">${item.count}</span><small>次</small></div>
-        <div class="phrase-word">「${item.phrase}」</div>
+        <div class="phrase-count"><span class="countup" data-target="${item.count}">${item.count}</span><small>${IS_EN ? "×" : "次"}</small></div>
+        <div class="phrase-word">${dispPhrase(item.phrase)}</div>
         <div>
           <div class="phrase-bar-track"><div class="phrase-bar-fill draw-bar" style="width:${pct}%"></div></div>
           <div class="phrase-desc">${phraseDescs[item.phrase] || ""}</div>
@@ -3383,7 +3611,8 @@
     (lf.personal_catchphrases || []).slice(0, 6).forEach((cp) => {
       const box = document.createElement("span");
       box.className = "catch-item";
-      box.innerHTML = `<span class="catch-word">「${cp.phrase}」</span><span class="catch-num">${fmtNum(cp.count)}</span>`;
+      const cpDisp = IS_EN ? `"${catchLabelsEn[cp.phrase] || cp.phrase}"` : `「${cp.phrase}」`;
+      box.innerHTML = `<span class="catch-word">${cpDisp}</span><span class="catch-num">${fmtNum(cp.count)}</span>`;
       catchGrid.appendChild(box);
     });
     document.getElementById("unspoken-closing").textContent = N.unspoken_closing || "";
@@ -3406,10 +3635,12 @@
     /* -----------------------------------------------------------
        7. Populate Slide 05: Vibe Coder MBTI & Tactile Quote Slips
        ----------------------------------------------------------- */
-    document.getElementById("style-title").textContent = `你的 Vibe Coder 人格：${mbti.code} · ${mbti.title}`;
+    document.getElementById("style-title").textContent = IS_EN
+      ? `Your Vibe Coder Persona: ${mbti.code} · ${mbti.en_title || mbti.title}`
+      : `你的 Vibe Coder 人格：${mbti.code} · ${mbti.title}`;
     document.getElementById("mbti-code").textContent = mbti.code;
-    document.getElementById("mbti-cn").textContent = mbti.title;
-    document.getElementById("mbti-en").textContent = (mbti.en_title || "").toUpperCase();
+    document.getElementById("mbti-cn").textContent = IS_EN ? (mbti.en_title || mbti.title) : mbti.title;
+    document.getElementById("mbti-en").textContent = IS_EN ? "" : (mbti.en_title || "").toUpperCase();
     document.getElementById("mbti-summary").textContent = N.mbti_summary_override || mbti.summary;
 
     const autoLvl = ov.autonomy_level || "L4";
@@ -3651,9 +3882,13 @@
     document.getElementById("roster-sub").textContent = N.roster_subtitle || "";
     const primaryAgents = (D.agents || []).filter((a) => a.messages >= 5);
     const modelCnt = ov.models_used_count || 0;
-    document.getElementById("roster-title").textContent = modelCnt > 0
-      ? `调遣过 ${modelCnt} 个模型，也亲历了 ${YEAR} 的刷榜瘫坐时刻`
-      : `今年摸过 ${(D.footprints || []).length} 个 AI 工具，主力换了 ${Math.max(1, primaryAgents.length)} 轮`;
+    document.getElementById("roster-title").textContent = IS_EN
+      ? (modelCnt > 0
+          ? `${modelCnt} models across ${YEAR}, and a year of benchmark vertigo`
+          : `${(D.footprints || []).length} AI tools touched across ${Math.max(1, primaryAgents.length)} switches`)
+      : (modelCnt > 0
+          ? `调遣过 ${modelCnt} 个模型，也亲历了 ${YEAR} 的刷榜瘫坐时刻`
+          : `今年摸过 ${(D.footprints || []).length} 个 AI 工具，主力换了 ${Math.max(1, primaryAgents.length)} 轮`);
 
     // Tab switcher
     document.querySelectorAll("#s8-tabs .pill-btn").forEach((btn) => {
@@ -3668,7 +3903,14 @@
     });
 
     // Benchmark Shocks ("模型的瘫坐时刻" — 6 frontier benchmarks with current #1 SOTA model)
-    const defaultBenchmarks = [
+    const defaultBenchmarks = IS_EN ? [
+      { name: "SWE-bench Verified", start: 75, end: 96, unit: "%", start_label: "Early '26 ~75%", end_label: "Late '26 ~96% · saturated", leader: "Claude Opus 5 / Fable 5", leader_family: "Anthropic", note: "Real GitHub bug-fixing blew past the 80% line and forced the community onto Live and FrontierSWE." },
+      { name: "Terminal-Bench", start: 45, end: 71.2, unit: "%", start_label: "Early '26 ~45%", end_label: "Late '26 71.2%", leader: "Copilot Fusion · GPT-6.3", leader_family: "OpenAI", note: "Long-horizon CLI debugging jumped 26 pts — the curve behind handing 19.6 actions per prompt to a terminal." },
+      { name: "ARC-AGI-2", start: 62, end: 95.8, unit: "%", start_label: "Early '26 ~62%", end_label: "Late '26 95.8%", leader: "GPT-6.2 Astra (Max)", leader_family: "OpenAI", note: "Abstract fluid reasoning went from stubbornly unsolved to 95.8% in months, forcing ARC-AGI-3 out early." },
+      { name: "GPQA Diamond", start: 88, end: 97.0, unit: "%", start_label: "Mid '26 ~88%", end_label: "Late '26 97.0%", leader: "GPT-6.2 Astra", leader_family: "OpenAI", note: "PhD-level physics, chemistry, and bio hit 97% tool-free, practically bumping into the human ceiling." },
+      { name: "Humanity's Last Exam", start: 20, end: 54.8, unit: "%", start_label: "Early '26 ~20%", end_label: "Late '26 54.8%", leader: "GPT-6 Astra", leader_family: "OpenAI", note: "2,500 cross-disciplinary frontier questions more than doubled in one year before anyone finished digesting the last release." },
+      { name: "WebDev Arena", start: 71, end: 91, unit: " Elo", delta_text: "+398 Elo", start_label: "Early '26 ~1420", end_label: "Late '26 1818 Elo", leader: "Claude Fable 5.2 / Opus 5.5", leader_family: "Anthropic", note: "Blind UI & frontend Elo crossed 1800, quietly rewriting what one person can ship in an afternoon." },
+    ] : [
       { name: "SWE-bench Verified", start: 75, end: 96, unit: "%", start_label: "年初 ~75%", end_label: "年末 ~96% · 刷穿", leader: "Claude Opus 5 / Fable 5", leader_family: "Anthropic", note: "真实 GitHub 工程修 Bug 从 80% 分水岭一路撞穿天花板，迫使社区改考 Live 与 FrontierSWE。" },
       { name: "Terminal-Bench", start: 45, end: 71.2, unit: "%", start_label: "年初 ~45%", end_label: "年末 71.2%", leader: "Copilot Fusion · GPT-6.3", leader_family: "OpenAI", note: "终端自主排错暴涨 26 个点，你今年能把 19.6 步委派给终端，靠的就是这条曲线。" },
       { name: "ARC-AGI-2", start: 62, end: 95.8, unit: "%", start_label: "年初 ~62%", end_label: "年末 95.8%", leader: "GPT-6.2 Astra (Max)", leader_family: "OpenAI", note: "曾最抗刷的抽象流体推理被几波「史上最强」打穿至 95.8%，官方被迫推出 ARC-AGI-3。" },
@@ -3709,7 +3951,7 @@
           ${leaderStr ? `<div class="bench-leader-row">
             <span class="bench-leader-tag">#1</span>
             <span class="bench-leader-name" title="${leaderStr}">${leaderStr}</span>
-            ${matchedLocal ? `<span class="bench-used-badge">本机用过</span>` : ""}
+            ${matchedLocal ? `<span class="bench-used-badge">${IS_EN ? "Used locally" : "本机用过"}</span>` : ""}
           </div>` : ""}
         </div>
         <p class="bench-note">${bm.note || ""}</p>`;
@@ -3728,14 +3970,16 @@
     wowEl.textContent = String(wow.count || 0);
     const wowWordsEl = document.getElementById("wow-words");
     if ((wow.top_words || []).length) {
+      const wowEnMap = { "我靠": "whoa", "绝了": "insane", "太强了": "cracked", "完美": "clean", "卧槽": "wtf" };
       wow.top_words.slice(0, 6).forEach((w) => {
         const chip = document.createElement("span");
         chip.className = "fp-chip parsed";
-        chip.innerHTML = `<span>「${w.word}」</span><span class="fp-state">${w.count} 次</span>`;
+        const wDisp = IS_EN ? `"${wowEnMap[w.word] || w.word}"` : `「${w.word}」`;
+        chip.innerHTML = `<span>${wDisp}</span><span class="fp-state">${w.count}${IS_EN ? "×" : " 次"}</span>`;
         wowWordsEl.appendChild(chip);
       });
     } else {
-      wowWordsEl.innerHTML = `<span class="mono-cell">你很冷静，很少在终端里发感叹词。</span>`;
+      wowWordsEl.innerHTML = `<span class="mono-cell">${IS_EN ? "Remarkably calm in the terminal." : "你很冷静，很少在终端里发感叹词。"}</span>`;
     }
 
     // Tab 2: Vendor filter + Agent Roster + Model Timeline + Footprints
@@ -3820,7 +4064,96 @@
     });
 
     /* -----------------------------------------------------------
-       11. Slide 09: 4-Deck 3D Collector's Card, PNG, X, Leaderboard & Public HTML
+       10b. Populate Slide 09: Notes from Your Agent (Advice for Next Year)
+       ----------------------------------------------------------- */
+    (function populateAdviceSlide() {
+      const defaultAdvice = IS_EN ? {
+        title: `Four notes for ${YEAR + 1}, from the other side of the prompt`,
+        subtitle: `What kept showing up across ${ov.active_days} days and ${modelCnt || "multiple"} models — no fluff, just patterns worth changing.`,
+        notes: [
+          {
+            evidence: `${modelCnt || "--"} MODELS · ${Math.max(1, primaryAgents.length)} HARNESSES`,
+            heading: "Stop switching harnesses mid-sprint",
+            body: `You hopped across ${modelCnt || "dozens of"} models while your own habits barely moved (${ov.action_leverage_ratio || "--"}× actions/turn). Next year, lock one primary harness per project and finish the arc before migrating.`
+          },
+          {
+            evidence: `${fmtNum(tc.late_night_total || 0)} LATE-NIGHT TURNS (00–05)`,
+            heading: "Give midnight runs a stop condition",
+            body: `Late-night sessions are where short re-prompts pile up without a fresh spec. Hand the overnight run a concrete acceptance check before 00:00, then actually close the lid.`
+          },
+          {
+            evidence: `${fmtNum((c4List[0] && c4List[0].count) || 0)}× "I THINK" · ${fmtNum((c4List[2] && c4List[2].count) || 0)}× "WHY"`,
+            heading: "Turn repeated corrections into shared ground truth",
+            body: `You keep restating the same judgment calls every time a new agent opens cold. Save recurring rules once — skills, specs, and shared memory — so the next model starts at step ten.`
+          },
+          {
+            evidence: `6 BENCHMARK CEILINGS BROKEN`,
+            heading: "Take a breath when a new SOTA drops",
+            body: `Benchmarks jumped 20–35 points in months, and every release felt urgent for 48 hours. Pick two quarterly model check-ins instead of getting leaderboard vertigo every Tuesday.`
+          },
+        ],
+        closing: `Keep the blunt prompts. Next year, spend less energy moving context and more energy finishing what actually matters.`,
+        signoff: `— YOUR TERMINAL · ${D.meta.last_record_date || YEAR}`,
+      } : {
+        title: `如果由 Agent 给 ${YEAR + 1} 年的你提四条建议`,
+        subtitle: `翻完这 ${ov.active_days} 天、${modelCnt || "多"} 个模型的本地记录，不讲客套，只留四条实在备忘。`,
+        notes: [
+          {
+            evidence: `${modelCnt || "--"} 个模型 · ${Math.max(1, primaryAgents.length)} 轮换工具`,
+            heading: "少在项目半路换工具和换模型",
+            body: `工具换了好几轮，你的工作习惯其实没怎么变（平均 1 句驱动 ${ov.action_leverage_ratio || "--"} 步）。明年每个项目锁死一套主力环境，跑完闭环再考虑迁移，省下大量重新磨合上下文的磨损。`
+          },
+          {
+            evidence: `00–05 深夜 ${fmtNum(tc.late_night_total || 0)} 轮`,
+            heading: "给凌晨的自己设一条硬截止线",
+            body: `深夜往往是最容易反复返工、连续「重新」的时段。下次过零点前，把验收标准写清楚交给异步任务跑完，然后直接合上电脑睡觉，比熬到四点效率高得多。`
+          },
+          {
+            evidence: `${fmtNum((c4List[0] && c4List[0].count) || 0)} 次「我觉得」· ${fmtNum((c4List[2] && c4List[2].count) || 0)} 次「为什么」`,
+            heading: "把反复纠正的判断沉淀成可复用上下文",
+            body: `你在不同终端里一遍遍重申同样的审美与工程底线。把高频偏好写进 Skill、规则文件或跨端共享记忆里，换新模型时就不必从零重新教育它。`
+          },
+          {
+            evidence: `6 大权威榜年内集体刷穿`,
+            heading: "刷榜日别焦虑，留出季度复盘窗口",
+            body: `今年每隔几周就有「史上最强」刷屏，追着每场发布会切模型只会越看越眩晕瘫坐。明年改按季度做一次工具盘点，其余时间安心做完手上的事。`
+          },
+        ],
+        closing: `继续保持百字短句的直截了当；明年把省下来的口水，多留给真正想做成的那几件事。`,
+        signoff: `— 你的终端协作者 · ${D.meta.last_record_date || YEAR}`,
+      };
+
+      const adv = Object.assign({}, defaultAdvice, N.agent_advice || {});
+      const notes = (adv.notes && adv.notes.length) ? adv.notes : defaultAdvice.notes;
+      document.getElementById("advice-title").textContent = adv.title || defaultAdvice.title;
+      document.getElementById("advice-sub").textContent = adv.subtitle || defaultAdvice.subtitle;
+      document.getElementById("advice-closing").textContent = adv.closing || defaultAdvice.closing;
+      document.getElementById("advice-sig").textContent = adv.signoff || defaultAdvice.signoff;
+
+      const grid = document.getElementById("advice-grid");
+      grid.innerHTML = "";
+      const cards = [];
+      notes.slice(0, 4).forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "advice-card" + (idx === 0 ? " active" : "");
+        card.innerHTML = `
+          <div class="advice-top">
+            <span class="advice-idx">NOTE ${String(idx + 1).padStart(2, "0")}</span>
+            ${item.evidence ? `<span class="advice-ev">${item.evidence}</span>` : ""}
+          </div>
+          <h3 class="advice-heading">${item.heading || ""}</h3>
+          <p class="advice-body">${item.body || ""}</p>`;
+        card.addEventListener("click", () => {
+          cards.forEach((c, i) => c.classList.toggle("active", i === idx));
+          playTone(1280 + idx * 100, 0.013, 0.013);
+        });
+        grid.appendChild(card);
+        cards.push(card);
+      });
+    })();
+
+    /* -----------------------------------------------------------
+       11. Slide 10: 4-Deck 3D Collector's Card, PNG, X, Leaderboard & Public HTML
        ----------------------------------------------------------- */
     let cardDeck = "overview"; // "overview" | "mbti" | "unspoken" | "roster"
     let cardTheme = "morning";
@@ -4444,6 +4777,16 @@
       }
       if (nar.roster_subtitle) nar.roster_subtitle = scrubText(nar.roster_subtitle);
       if (nar.share_card_verdict) nar.share_card_verdict = scrubText(nar.share_card_verdict);
+      if (nar.agent_advice && typeof nar.agent_advice === "object") {
+        ["title", "subtitle", "closing", "signoff"].forEach((k) => {
+          if (nar.agent_advice[k]) nar.agent_advice[k] = scrubText(nar.agent_advice[k]);
+        });
+        (nar.agent_advice.notes || []).forEach((it) => {
+          if (it.heading) it.heading = scrubText(it.heading);
+          if (it.body) it.body = scrubText(it.body);
+          if (it.evidence) it.evidence = scrubText(it.evidence);
+        });
+      }
 
       return pub;
     }
@@ -4460,7 +4803,7 @@
         "catchphrase-grid", "unspoken-closing", "fig1-canvas", "fig2-canvas", "mbti-axes",
         "axis-evidence", "quote-stack", "style-assessment-text", "clock-elevation-svg",
         "moments-pair", "drift-list", "obsessions-list", "bench-grid", "wow-words",
-        "vendor-filter-bar", "roster-tbody", "models-timeline", "footprints-list",
+        "vendor-filter-bar", "roster-tbody", "models-timeline", "footprints-list", "advice-grid",
         "sc-body", "sc-verdict", "step-ticks", "ascii-wing-left", "ascii-wing-right",
         "sheet-ascii-watermark", "share-status"
       ];
@@ -4815,7 +5158,7 @@
       ].join("\n"),
       [
         "┌───────────────────┐",
-        "│ 「我觉得」·「为什么」│",
+        IS_EN ? '│ "I think" · "Why" │' : "│ 「我觉得」·「为什么」│",
         "└───────┬───────────┘",
         "        └── local",
       ].join("\n"),
@@ -4840,6 +5183,12 @@
         "SWE   75% ▁▃▆█ 96%",
         "ARC2  62% ▁▄▇█ 95%",
         "TERM  45% ▁▃▅▇ 71%",
+      ].join("\n"),
+      [
+        `+---[ MEMO // ${YEAR + 1} ]---+`,
+        "| > 1 harness/arc   |",
+        "| > sleep > 00:00   |",
+        "+-------------------+",
       ].join("\n"),
       [
         `+---[ ${YEAR} · ${mbti.code} ]---+`,
@@ -4946,7 +5295,9 @@
       updateSheetAscii(currentIdx);
 
       btnPrev.disabled = currentIdx === 0;
-      btnNext.textContent = currentIdx === totalSlides - 1 ? "回到封面 ↺" : "下一页 →";
+      btnNext.textContent = currentIdx === totalSlides - 1
+        ? (IS_EN ? "Back to Cover ↺" : "回到封面 ↺")
+        : (IS_EN ? "Next →" : "下一页 →");
 
       runCountups(slides[currentIdx]);
       if (withSound) playPageTurn();
@@ -4991,12 +5342,14 @@
       viewMode = viewMode === "stage" ? "scroll" : "stage";
       document.body.classList.toggle("mode-stage", viewMode === "stage");
       document.body.classList.toggle("mode-scroll", viewMode === "scroll");
-      btnMode.textContent = viewMode === "stage" ? "通览全卷" : "翻页剧场";
+      btnMode.textContent = viewMode === "stage"
+        ? (IS_EN ? "Full Scroll" : "通览全卷")
+        : (IS_EN ? "Stage View" : "翻页剧场");
       btnMode.classList.toggle("active", viewMode === "scroll");
       if (viewMode === "stage") {
         goToSlide(currentIdx, false);
       } else {
-        scaleLeft.textContent = `FULL ARCHIVE · 09 SHEETS`;
+        scaleLeft.textContent = `FULL ARCHIVE · ${String(totalSlides).padStart(2, "0")} SHEETS`;
         tbProgress.style.width = "100%";
       }
       playTone(1440, 0.015, 0.015);
@@ -5005,7 +5358,9 @@
     const btnSound = document.getElementById("btn-sound");
     btnSound.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      btnSound.textContent = soundEnabled ? "音效: 开" : "音效: 关";
+      btnSound.textContent = soundEnabled
+        ? (IS_EN ? "Sound: On" : "音效: 开")
+        : (IS_EN ? "Sound: Off" : "音效: 关");
       btnSound.classList.toggle("active", soundEnabled);
       if (soundEnabled) playTone(1760, 0.02, 0.018);
     });
@@ -5014,7 +5369,9 @@
     btnPrivacy.addEventListener("click", () => {
       document.body.classList.toggle("privacy-on");
       const on = document.body.classList.contains("privacy-on");
-      btnPrivacy.textContent = on ? "隐私模式: 开" : "隐私模式";
+      btnPrivacy.textContent = on
+        ? (IS_EN ? "Privacy: On" : "隐私模式: 开")
+        : (IS_EN ? "Privacy" : "隐私模式");
       btnPrivacy.classList.toggle("active", on);
       playTone(1320, 0.015, 0.015);
     });

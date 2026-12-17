@@ -1,67 +1,63 @@
 <p align="center">
-  <img src="./assets/cover.png" alt="年轮 · Annual Rings" width="100%" />
+  <img src="./assets/cover.png" alt="Annual Rings" width="100%" />
 </p>
 
-<h1 align="center">年轮 · Annual Rings</h1>
+<h1 align="center">Annual Rings (年轮)</h1>
 
 <p align="center">
-  100% 本地、零上传的跨端 AI 对话年度档案 Skill（Claude Code · Codex · Cursor · Antigravity 等）
+  100% local, zero-upload cross-agent year-in-review skill (Claude Code · Codex · Cursor · Antigravity &amp; more)
 </p>
 
 <p align="center">
-  <a href="https://moolukk.github.io/annual-rings/"><strong>2026 社区年轮榜</strong></a>
+  English &nbsp;|&nbsp; <a href="./README.zh.md">中文</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://moolukk.github.io/annual-rings/demo/moolukk-2026-en.html">Live 2026 Demo (EN)</a>
   &nbsp;·&nbsp;
-  <a href="https://moolukk.github.io/annual-rings/demo/moolukk-2026.html">2026 公开年报示例</a>
+  <a href="https://moolukk.github.io/annual-rings/demo/moolukk-2026.html">中文示例</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/moolukk/annual-rings/issues/new?template=leaderboard.yml">提交上榜 ↗</a>
+  <a href="https://moolukk.github.io/annual-rings/">2026 Board</a>
 </p>
 
 ---
 
-## 2026 社区年轮榜
+## Install
 
-**[https://moolukk.github.io/annual-rings/](https://moolukk.github.io/annual-rings/)**
-
----
-
-## 安装
-
-零第三方依赖，仅需 Python 3.9+：
+Zero external dependencies (Python 3.9+):
 
 ```bash
 git clone https://github.com/moolukk/annual-rings.git ~/.agents/skills/annual-rings
 
-# 如需在 Claude Code / Codex 中同步使用
+# Optional: link for Claude Code / Codex
 ln -s ~/.agents/skills/annual-rings ~/.claude/skills/annual-rings
 ln -s ~/.agents/skills/annual-rings ~/.codex/skills/annual-rings
 ```
 
-对你的 Agent 说：
+Then ask your agent:
 
-> 「用 annual-rings 给我生成 2026 年终总结」
+> "Use annual-rings to generate my 2026 year in review."
+
+Works anytime you want to audit your local sessions — end of year, mid-year, or after rotating through a few new models.
 
 ---
 
-## 做了什么
+## What It Does
 
-- **跨端只读扫描**：直接读取本机 Claude Code、Codex、Antigravity、Cursor、Gemini CLI、Cline、Copilot 等本地日志与历史痕迹，不上传任何对话。
-- **单文件 HTML 年报**：汇总全年的对话轮次、Token 与 API 估值、活跃脉络、口头禅、Vibe 人格与换模轨迹，支持直接导出卡片 PNG。
-- **彻底脱敏公开页**：点击「导出公开网页」或运行 `render.py --public`，抹除所有私人原句、本机路径与项目名，可直接挂到个人网站或 GitHub Pages。
+- **Cross-agent local audit**: Reads existing logs and leftover footprints across Claude Code, Codex, Antigravity, Cursor, Gemini CLI, Cline, Roo Code, Copilot, Continue, and OpenCode. Nothing leaves your machine.
+- **Single-file HTML chronicle**: Turns local history into an interactive 10-sheet journal covering active days, token & API cost estimates, unspoken short phrases, Vibe Coder MBTI, 24h rhythm, 2026 benchmark shocks, candid advice from your agent for next year, and exportable PNG cards. Supports `--lang en` and `--lang zh`.
+- **Clean public export**: Run `render.py --public` (or click Export Public HTML) to strip all raw prompts, local paths, and project names before sharing online.
 
-## 目录
+## Structure
 
 ```text
 annual-rings/
-├── SKILL.md                      # Agent 执行规范
-├── README.md
-├── docs/                         # GitHub Pages 社区榜与公开示例
+├── SKILL.md                      # Agent execution spec
+├── README.md / README.zh.md
+├── docs/                         # GitHub Pages live demos & board
 │   ├── index.html
-│   ├── data/2026.json
-│   └── demo/moolukk-2026.html
+│   └── demo/
 ├── scripts/
-│   ├── harvest.py                # 本地只读采集器
-│   ├── render.py                 # 单文件 HTML 装配器（支持 --public 脱敏）
-│   └── update_leaderboard.py     # Issue 审核后自动更新榜单数据
-├── .github/workflows/            # Pages 自动部署与榜单自动合入
-└── assets/                       # 模板与品牌矢量素材
+│   ├── harvest.py                # Local read-only log harvester
+│   ├── render.py                 # Single-file HTML renderer (--lang zh|en, --public)
+│   └── update_leaderboard.py
+└── assets/                       # Template & brand assets
 ```

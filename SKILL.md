@@ -5,7 +5,7 @@ description: Generate a 100% local, privacy-first cross-agent year-in-review arc
 
 # Annual Rings (年轮)
 
-Generate a refined, zero-upload, single-file HTML archival journal that turns a year of local human–agent conversations into an interactive **9-sheet tactile drafting magazine** (defaulting to a poised, keyboard/wheel-driven **Stage Story Flip Mode** with one-click toggle to **Full Scroll Journal View**):
+Generate a refined, zero-upload, single-file HTML archival journal that turns a year of local human–agent conversations into an interactive **10-sheet tactile drafting magazine** (defaulting to a poised, keyboard/wheel-driven **Stage Story Flip Mode** with one-click toggle to **Full Scroll Journal View**; supports both `--lang zh` and `--lang en`):
 
 1. **Cover Preface & Interactive Annual Rings Dial** — restrained editorial preface + smooth 12-month concentric rings × 24h clock dial with radial polar hit-testing and `01–12` month rail.
 2. **Tokens, API Cost Valuation & Playful Equivalents** — observed tokens, cache-aware API cost estimate, clickable real-world equivalents (`iPhone Duo` / `Max 订阅` / `Elon Musk` / `精品手冲`), and daily action-mix breakdown.
@@ -15,7 +15,8 @@ Generate a refined, zero-upload, single-file HTML archival journal that turns a 
 6. **Scrubbable 24-Hour Circadian Elevation** — interactive vertical hairline readout + toggle between all turns and living natural-language turns + latest/earliest typed moments.
 7. **Seasonal Drift, Brief Obsessions + `FIG. 02`** — selectable quarterly cards with ambient Monet light shift.
 8. **Frontier Models, Tool Roster & Benchmark Shockwaves (刷榜瘫坐时刻)** — dual-tab studio contrasting the year's public benchmark saturation leaps + local wow moments against the user's real chronological model-hopping timeline, vendor-filterable agent table, and local digital archaeology.
-9. **3D Collector's Card, Multi-Format Export & Opt-In Community Leaderboard** — 4 card decks (`年度年轮` / `Vibe 人格` / `少说的话` / `换过的 AI`), 3 print editions, 2 ratios, native HD PNG export, X share intent, privacy-stripped public HTML export, local `#me=` preview & 1v1 PK on the GitHub Pages community leaderboard (`https://moolukk.github.io/annual-rings/`), and a zero-privacy JSON/Markdown receipt for opt-in Issue submission.
+9. **Notes from Your Agent (Agent 给你的明年建议)** — 4 candid, telemetry-backed notes written from the Agent's seat across the desk (work habits, late-night guardrails, harness switching, reusable context), ending with a grounded sign-off.
+10. **3D Collector's Card, Multi-Format Export & Opt-In Community Leaderboard** — 4 card decks (`年度年轮` / `Vibe 人格` / `少说的话` / `换过的 AI`), 3 print editions, 2 ratios, native HD PNG export, X share intent, privacy-stripped public HTML export, local `#me=` preview & 1v1 PK on the GitHub Pages community leaderboard (`https://moolukk.github.io/annual-rings/`), and a zero-privacy JSON/Markdown receipt for opt-in Issue submission.
 
 A subtle **cursor-reactive architectural ASCII field** rests quietly as sparse drafting dots and awakens softly along the user's pointer hover wake and concentric click ripples (with zero idle CPU usage), paired with drafting hairline tabs throughout.
 
@@ -61,8 +62,10 @@ Draft `<WORKDIR>/narrative.json` following the schema and **Editorial Voice Rule
 python3 <SKILL_DIR>/scripts/render.py \
   --digest <WORKDIR>/digest.json \
   --narrative <WORKDIR>/narrative.json \
+  [--lang zh|en] \
   [--fig1 <PATH_TO_FIG_01>] \
   [--fig2 <PATH_TO_FIG_02>] \
+  [--public] \
   --output <OUTPUT_DIR>/annual-rings-<YEAR>.html
 ```
 
@@ -145,6 +148,19 @@ Aim for the exact sweet spot between **quiet humanities warmth ("适当文青")*
     }
   ],
   "roster_subtitle": "客观描述用户在多端工具与前沿模型间的迁徙，点出不变的沟通底色。",
+  "agent_advice": {
+    "title": "如果由 Agent 给明年的你提四条建议",
+    "subtitle": "基于全年跨端记录里的真实模式，不讲客套，只留四条实在备忘。",
+    "notes": [
+      {
+        "evidence": "具体数据依据（如：20 个模型 · 6 端切换 / 深夜 1,071 轮）",
+        "heading": "直白短标题（<= 16 字）",
+        "body": "2 句实在、不迎合的具体建议，直指一个值得明年调整的真实习惯。"
+      }
+    ],
+    "closing": "一句克制、有温度的 Agent 收尾寄语。",
+    "signoff": "— 你的终端协作者 · 2026 年末"
+  },
   "share_card_verdict": "一句克制、无私密信息、适合印在年轮卡片上的年度结语。"
 }
 ```
