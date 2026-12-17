@@ -1119,11 +1119,12 @@
     });
 
     localMe = parseMeFromHash();
+    renderAll(); // Instant first paint using embedded snapshot, then hydrate live JSON
     window.addEventListener("hashchange", () => { const p = parseMeFromHash(); if (p) { localMe = p; renderAll(); } });
     fetch("./data/2026.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : FALLBACK_DATA))
-      .then((data) => { if (data && Array.isArray(data.entries)) boardData = data; renderAll(); })
-      .catch(() => { renderAll(); });
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (data && Array.isArray(data.entries)) { boardData = data; renderAll(); } })
+      .catch(() => {});
   })();
   </script>
 </body>
